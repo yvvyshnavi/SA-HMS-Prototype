@@ -1,0 +1,375 @@
+<div class="container" style="max-width:1400px;margin:0 auto;background:#ffffff;padding:30px 40px;box-shadow:0 4px 10px rgba(0,0,0,0.05);border-radius:8px;">
+  <div class="page-header" style="font-size:22px;color:#1a4f6d;font-weight:600;margin-bottom:20px;padding-bottom:15px;border-bottom:1px solid #e5e7eb;" style="font-size:22px;color:#1a4f6d;font-weight:600;margin-bottom:20px;padding-bottom:15px;border-bottom:1px solid #e5e7eb;">Patient Registration</div>
+
+  <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+    <!-- Patient Basic Info -->
+    <div class="section-card" style="border:1px solid #d1d5db;border-radius:4px;margin-bottom:20px;background:white;position:relative;padding:45px 20px 20px 20px;" style="border:1px solid #d1d5db;border-radius:4px;margin-bottom:20px;background:white;position:relative;padding:45px 20px 20px 20px;">
+      <div class="section-title" style="position:absolute;top:-1px;left:-1px;background-color:#558298;color:white;font-weight:600;font-size:12px;padding:8px 16px;text-transform:uppercase;border-top-left-radius:4px;border-bottom-right-radius:4px;letter-spacing:0.5px;" style="position:absolute;top:-1px;left:-1px;background-color:#558298;color:white;font-weight:600;font-size:12px;padding:8px 16px;text-transform:uppercase;border-top-left-radius:4px;border-bottom-right-radius:4px;letter-spacing:0.5px;">PATIENT BASIC INFORMATION</div>
+      <div class="basic-info-layout" style="display:flex;gap:30px;" style="display:flex;gap:30px;">
+        <div class="basic-info-fields" style="flex:1;" style="flex:1;">
+          <div class="grid-4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:15px 20px;" style="display:grid;grid-template-columns:repeat(4,1fr);gap:15px 20px;">
+            <!-- Row 1 -->
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('firstName')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">First Name</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="firstName">
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('lastName')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Last Name</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="lastName">
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('patientId')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Patient ID</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="patientId">
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('registrationNo')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Registration No</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="registrationNo">
+            </div>
+            
+            <!-- Row 2 -->
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('gender')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Gender</label>
+              <select style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" formControlName="gender">
+                <option value="" disabled selected>Select...</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('dateOfBirth')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Date of Birth</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="date" formControlName="dateOfBirth">
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('maritalStatus')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Marital Status</label>
+              <select style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" formControlName="maritalStatus">
+                <option value="" disabled selected>Select...</option>
+                <option value="Single">Single</option>
+                <option value="Married">Married</option>
+              </select>
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('bloodGroup')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Blood Group</label>
+              <select style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" formControlName="bloodGroup">
+                <option value="" disabled selected>Select...</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+              </select>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('nationality')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Nationality</label>
+              <select style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" formControlName="nationality">
+                <option value="" disabled selected>Select...</option>
+                <option value="Indian">Indian</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('age')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Age</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="number" formControlName="age" readonly title="Age is calculated automatically from Date of Birth" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#f9fafb;cursor:not-allowed;">
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('identityProofType')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Identity Proof Type</label>
+              <select style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" formControlName="identityProofType">
+                <option value="" disabled selected>Select...</option>
+                <option value="Aadhaar Card">Aadhaar Card</option>
+                <option value="Aarogyasri Card">Aarogyasri Card</option>
+                <option value="PAN Card">PAN Card</option>
+                <option value="Voter ID">Voter ID</option>
+                <option value="Others">Others</option>
+              </select>
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('identityProofNo')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Identity Proof No</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="identityProofNo">
+            </div>
+
+            <!-- Row 4 -->
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('religion')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Religion</label>
+              <select style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" formControlName="religion">
+                <option value="" disabled selected>Select...</option>
+                <option value="Hindu">Hindu</option>
+                <option value="Muslim">Muslim</option>
+                <option value="Christian">Christian</option>
+                <option value="Sikh">Sikh</option>
+                <option value="Buddhist">Buddhist</option>
+                <option value="Jain">Jain</option>
+                <option value="Others">Others</option>
+              </select>
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('occupation')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Occupation</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="occupation">
+            </div>
+          </div>
+        </div>
+        <div class="basic-info-photo" style="width:140px;display:flex;flex-direction:column;align-items:center;gap:15px;margin-top:-15px;" style="width:140px;display:flex;flex-direction:column;align-items:center;gap:15px;margin-top:-15px;">
+          <div class="photo-placeholder" style="width:140px;height:140px;background:#f3f4f6;border-radius:8px;overflow:hidden;border:1px dashed #d1d5db;display:flex;align-items:center;justify-content:center;color:#9ca3af;" style="width:140px;height:140px;background:#f3f4f6;border-radius:8px;overflow:hidden;border:1px dashed #d1d5db;display:flex;align-items:center;justify-content:center;color:#9ca3af;">
+            <img *ngIf="imageUrl" [src]="imageUrl" alt="Patient Photo">
+            <span *ngIf="!imageUrl" style="font-size:12px;text-align:center;padding:10px;">No Image</span>
+          </div>
+          <label class="btn-capture" style="background:white;border:1px solid #d1d5db;padding:8px 14px;border-radius:4px;font-size:13px;color:#1a4f6d;cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:500;position:relative;overflow:hidden;" style="background:white;border:1px solid #d1d5db;padding:8px 14px;border-radius:4px;font-size:13px;color:#1a4f6d;cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:500;position:relative;overflow:hidden;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" 
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4">
+            </path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            Insert Image
+            <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="file" accept="image/*" capture="environment" class="file-input" style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;" style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;" (change)="onFileSelected($event)">
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="main-layout" style="display:grid;grid-template-columns:1fr 2fr;gap:20px;" style="display:grid;grid-template-columns:1fr 2fr;gap:20px;" style="display:grid;grid-template-columns:1fr 2fr;gap:20px;">
+      
+      <!-- Left Column -->
+      <div class="left-column" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;">
+        
+        <!-- Contact Information -->
+        <div class="section-card" style="border:1px solid #d1d5db;border-radius:4px;margin-bottom:20px;background:white;position:relative;padding:45px 20px 20px 20px;" style="border:1px solid #d1d5db;border-radius:4px;margin-bottom:20px;background:white;position:relative;padding:45px 20px 20px 20px;">
+          <div class="section-title" style="position:absolute;top:-1px;left:-1px;background-color:#558298;color:white;font-weight:600;font-size:12px;padding:8px 16px;text-transform:uppercase;border-top-left-radius:4px;border-bottom-right-radius:4px;letter-spacing:0.5px;" style="position:absolute;top:-1px;left:-1px;background-color:#558298;color:white;font-weight:600;font-size:12px;padding:8px 16px;text-transform:uppercase;border-top-left-radius:4px;border-bottom-right-radius:4px;letter-spacing:0.5px;">CONTACT INFORMATION</div>
+          <div class="grid-2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:15px 20px;" style="display:grid;grid-template-columns:repeat(2,1fr);gap:15px 20px;">
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('mobileNumber')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Mobile Number</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="mobileNumber">
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('alternateNumber')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Alternate Number</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="alternateNumber">
+            </div>
+            <div class="form-group col-span-2" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('emailAddress')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Email Address</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="email" formControlName="emailAddress">
+            </div>
+          </div>
+        </div>
+
+        <!-- Emergency Details -->
+        <div class="section-card" style="border:1px solid #d1d5db;border-radius:4px;margin-bottom:20px;background:white;position:relative;padding:45px 20px 20px 20px;" style="border:1px solid #d1d5db;border-radius:4px;margin-bottom:20px;background:white;position:relative;padding:45px 20px 20px 20px;">
+          <div class="section-title" style="position:absolute;top:-1px;left:-1px;background-color:#558298;color:white;font-weight:600;font-size:12px;padding:8px 16px;text-transform:uppercase;border-top-left-radius:4px;border-bottom-right-radius:4px;letter-spacing:0.5px;" style="position:absolute;top:-1px;left:-1px;background-color:#558298;color:white;font-weight:600;font-size:12px;padding:8px 16px;text-transform:uppercase;border-top-left-radius:4px;border-bottom-right-radius:4px;letter-spacing:0.5px;">EMERGENCY DETAILS</div>
+          <div class="grid-2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:15px 20px;" style="display:grid;grid-template-columns:repeat(2,1fr);gap:15px 20px;">
+            <div class="form-group col-span-2" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('guardianName')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Guardian Name</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="guardianName">
+            </div>
+            <div class="form-group col-span-2" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('relationship')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Relationship</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="relationship">
+            </div>
+            <div class="form-group col-span-2" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('emergencyMobileNumber')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Mobile Number</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="emergencyMobileNumber">
+            </div>
+          </div>
+        </div>
+
+        <!-- Patient Category Details -->
+        <div class="section-card" style="border:1px solid #d1d5db;border-radius:4px;margin-bottom:20px;background:white;position:relative;padding:45px 20px 20px 20px;" style="border:1px solid #d1d5db;border-radius:4px;margin-bottom:20px;background:white;position:relative;padding:45px 20px 20px 20px;">
+          <div class="section-title" style="position:absolute;top:-1px;left:-1px;background-color:#558298;color:white;font-weight:600;font-size:12px;padding:8px 16px;text-transform:uppercase;border-top-left-radius:4px;border-bottom-right-radius:4px;letter-spacing:0.5px;" style="position:absolute;top:-1px;left:-1px;background-color:#558298;color:white;font-weight:600;font-size:12px;padding:8px 16px;text-transform:uppercase;border-top-left-radius:4px;border-bottom-right-radius:4px;letter-spacing:0.5px;">PATIENT CATEGORY DETAILS</div>
+          <div class="grid-2" style="display:grid;grid-template-columns:repeat(2,1fr);gap:15px 20px;" style="display:grid;grid-template-columns:repeat(2,1fr);gap:15px 20px;">
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('patientCategory')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Patient Category</label>
+              <select style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" formControlName="patientCategory">
+                <option value="" disabled selected>Select...</option>
+                <option value="General">General</option>
+                <option value="Critical">Critical</option>
+                <option value="Emergency">Emergency</option>
+              </select>
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('visitType')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Visit Type</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="visitType">
+            </div>
+            <div class="form-group col-span-2" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('payerType')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Payer Type</label>
+              <select style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" formControlName="payerType">
+                <option value="" disabled selected>Select...</option>
+                <option value="Self">Self</option>
+                <option value="Insurance">Insurance</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column -->
+      <div class="right-column" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;">
+        
+        <!-- Address Information -->
+        <div class="section-card" style="border:1px solid #d1d5db;border-radius:4px;margin-bottom:20px;background:white;position:relative;padding:45px 20px 20px 20px;" style="border:1px solid #d1d5db;border-radius:4px;margin-bottom:20px;background:white;position:relative;padding:45px 20px 20px 20px;">
+          <div class="section-title" style="position:absolute;top:-1px;left:-1px;background-color:#558298;color:white;font-weight:600;font-size:12px;padding:8px 16px;text-transform:uppercase;border-top-left-radius:4px;border-bottom-right-radius:4px;letter-spacing:0.5px;" style="position:absolute;top:-1px;left:-1px;background-color:#558298;color:white;font-weight:600;font-size:12px;padding:8px 16px;text-transform:uppercase;border-top-left-radius:4px;border-bottom-right-radius:4px;letter-spacing:0.5px;">ADDRESS INFORMATION</div>
+          <div class="grid-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:15px 20px;" style="display:grid;grid-template-columns:repeat(3,1fr);gap:15px 20px;">
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('addressLine1')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Address Line 1</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="addressLine1">
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('addressLine2')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Address Line 2</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="addressLine2">
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('areaLocality')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Area/Locality</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="areaLocality">
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('landmark')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Landmark</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="landmark">
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('city')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">City</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="city">
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('district')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">District</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="district">
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('country')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Country</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="country">
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('state')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">State</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="state">
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('pincode')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Pincode</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="pincode">
+            </div>
+          </div>
+        </div>
+
+        <!-- Appointment/Consultation Details -->
+        <div class="section-card" style="border:1px solid #d1d5db;border-radius:4px;margin-bottom:20px;background:white;position:relative;padding:45px 20px 20px 20px;" style="border:1px solid #d1d5db;border-radius:4px;margin-bottom:20px;background:white;position:relative;padding:45px 20px 20px 20px;">
+          <div class="section-title" style="position:absolute;top:-1px;left:-1px;background-color:#558298;color:white;font-weight:600;font-size:12px;padding:8px 16px;text-transform:uppercase;border-top-left-radius:4px;border-bottom-right-radius:4px;letter-spacing:0.5px;" style="position:absolute;top:-1px;left:-1px;background-color:#558298;color:white;font-weight:600;font-size:12px;padding:8px 16px;text-transform:uppercase;border-top-left-radius:4px;border-bottom-right-radius:4px;letter-spacing:0.5px;">APPOINTMENT/CONSULTATION DETAILS</div>
+          <div class="grid-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:15px 20px;" style="display:grid;grid-template-columns:repeat(3,1fr);gap:15px 20px;">
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('department')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Department</label>
+              <select style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" formControlName="department">
+                <option value="" disabled selected>Select...</option>
+                <option value="General Medicine">General Medicine</option>
+                <option value="Neurology">Neurology</option>
+                <option value="Cardiology">Cardiology</option>
+                <option value="Orthopedics">Orthopedics</option>
+                <option value="Pediatrics">Pediatrics</option>
+                <option value="Oncology">Oncology</option>
+                <option value="Dermatology">Dermatology</option>
+                <option value="ENT">ENT</option>
+                <option value="Others">Others</option>
+              </select>
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" *ngIf="registrationForm.get('department')?.value === 'Others'" [class.has-error]="isInvalid('otherDepartment')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Specify Department</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="otherDepartment" placeholder="Enter department name">
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('doctor')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Doctor</label>
+              <select style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" formControlName="doctor">
+                <option value="" disabled selected>Select...</option>
+                <option *ngFor="let doc of availableDoctors" [value]="doc">{{ doc }}</option>
+              </select>
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('appointmentDate')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Appointment Date</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="date" formControlName="appointmentDate">
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('appointmentTime')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Appointment Time</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="appointmentTime">
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('consultationType')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Consultation Type</label>
+              <select style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" formControlName="consultationType">
+                <option value="" disabled selected>Select...</option>
+                <option value="New Consultation">New Consultation</option>
+                <option value="Follow-up">Follow-up</option>
+              </select>
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('priorityType')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Priority Type</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="priorityType">
+            </div>
+          </div>
+        </div>
+
+        <!-- Billing Information -->
+        <div class="section-card" style="border:1px solid #d1d5db;border-radius:4px;margin-bottom:20px;background:white;position:relative;padding:45px 20px 20px 20px;" style="border:1px solid #d1d5db;border-radius:4px;margin-bottom:20px;background:white;position:relative;padding:45px 20px 20px 20px;">
+          <div class="section-title" style="position:absolute;top:-1px;left:-1px;background-color:#558298;color:white;font-weight:600;font-size:12px;padding:8px 16px;text-transform:uppercase;border-top-left-radius:4px;border-bottom-right-radius:4px;letter-spacing:0.5px;" style="position:absolute;top:-1px;left:-1px;background-color:#558298;color:white;font-weight:600;font-size:12px;padding:8px 16px;text-transform:uppercase;border-top-left-radius:4px;border-bottom-right-radius:4px;letter-spacing:0.5px;">BILLING INFORMATION</div>
+          <div class="grid-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:15px 20px;" style="display:grid;grid-template-columns:repeat(3,1fr);gap:15px 20px;">
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('registrationFee')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Registration Fee</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="registrationFee">
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('consultationFee')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Consultation Fee</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="consultationFee">
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('discount')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Discount</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="discount">
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('tax')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Tax (18%)</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="tax">
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('totalAmount')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Total Amount</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="totalAmount">
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('advanceAmount')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Advance Amount</label>
+              <input style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" type="text" formControlName="advanceAmount">
+            </div>
+            <div class="form-group" style="display:flex;flex-direction:column;" style="display:flex;flex-direction:column;" [class.has-error]="isInvalid('paymentMode')">
+              <label style="font-size:12px;font-weight:600;color:#1a4f6d;margin-bottom:6px;">Payment Mode</label>
+              <select style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" style="padding:8px 12px;border:1px solid #d1d5db;border-radius:4px;font-size:13px;color:#4b5563;outline:none;background-color:#ffffff;" formControlName="paymentMode">
+                <option value="" disabled selected>Select...</option>
+                <option value="UPI">UPI</option>
+                <option value="Cash">Cash</option>
+                <option value="Card">Card</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="form-actions" style="display:flex;justify-content:space-between;margin-top:10px;padding-top:20px;border-top:1px solid #e5e7eb;" style="display:flex;justify-content:space-between;margin-top:10px;padding-top:20px;border-top:1px solid #e5e7eb;">
+      <button type="button" class="btn btn-outline" style="padding:10px 24px;border-radius:4px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid #1a4f6d;display:inline-flex;align-items:center;gap:6px;background:white;color:#1a4f6d;" style="padding:10px 24px;border-radius:4px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid #1a4f6d;display:inline-flex;align-items:center;gap:6px;background:white;color:#1a4f6d;" style="padding:10px 24px;border-radius:4px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid #1a4f6d;display:inline-flex;align-items:center;gap:6px;background:white;color:#1a4f6d;" (click)="onClear()">Clear Form</button>
+      <div class="action-right" style="display:flex;gap:12px;" style="display:flex;gap:12px;">
+        <button type="submit" class="btn btn-primary" style="padding:10px 24px;border-radius:4px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;background:#558298;color:white;" style="padding:10px 24px;border-radius:4px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;background:#558298;color:white;" style="padding:10px 24px;border-radius:4px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;background:#558298;color:white;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+           <polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+          Save Registration
+        </button>
+        <button type="button" class="btn btn-secondary" style="padding:10px 24px;border-radius:4px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;background:#558298;color:white;" style="padding:10px 24px;border-radius:4px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;background:#558298;color:white;" style="padding:10px 24px;border-radius:4px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;background:#558298;color:white;" (click)="onPrint()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" 
+          stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          Print
+        </button>
+        <button type="button" class="btn btn-secondary" style="padding:10px 24px;border-radius:4px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;background:#558298;color:white;" style="padding:10px 24px;border-radius:4px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;background:#558298;color:white;" style="padding:10px 24px;border-radius:4px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;background:#558298;color:white;" (click)="onSaveDraft()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+           <polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+          Save as Draft
+        </button>
+        <button type="button" class="btn btn-danger" style="padding:10px 24px;border-radius:4px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;background:#558298;color:white;" style="padding:10px 24px;border-radius:4px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;background:#558298;color:white;" style="padding:10px 24px;border-radius:4px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid transparent;display:inline-flex;align-items:center;gap:6px;background:#558298;color:white;" (click)="onClear()">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

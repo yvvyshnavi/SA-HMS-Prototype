@@ -1,0 +1,328 @@
+<div class="min-h-screen bg-[#f8fafc] p-2 font-sans text-slate-700 antialiased sm:p-3 lg:p-4">
+  <div class="mx-auto flex max-w-[1600px] flex-col gap-2.5 sm:gap-3">
+
+    <!-- ═══ HEADER ═══ -->
+    <header class="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-sm sm:px-4 sm:py-2.5">
+      <div>
+        <h1 class="text-sm font-extrabold tracking-tight text-slate-900 sm:text-base lg:text-lg">Result Entry</h1>
+        <p class="text-[10px] font-medium text-slate-500 sm:text-[11px]">Enter test results and submit for verification</p>
+      </div>
+    </header>
+
+    <!-- ═══ INFO CARDS ROW ═══ -->
+    <!-- mobile: 2-col, desktop: 12-col grid -->
+    <section class="grid grid-cols-2 gap-2 sm:gap-2.5 lg:grid-cols-12">
+
+      <!-- Patient Information -->
+      <div class="col-span-1 rounded-lg border border-slate-200 bg-white p-2.5 shadow-sm sm:p-3 lg:col-span-3">
+        <div class="mb-2 flex items-center gap-1.5 border-b border-slate-100 pb-1.5 text-[11px] font-bold text-[#3e7d99]">
+          <svg class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+          </svg>
+          <span class="hidden sm:inline">Patient Information</span>
+          <span class="sm:hidden">Patient Info</span>
+        </div>
+        <div class="space-y-1 text-[10px] sm:text-[11px]">
+          <div class="flex min-w-0"><span class="w-14 shrink-0 text-slate-400 sm:w-20">Patient</span><span class="truncate font-semibold text-slate-900">: {{ patientData.name }}</span></div>
+          <div class="flex min-w-0"><span class="w-14 shrink-0 text-slate-400 sm:w-20">Age/Gender</span><span class="truncate font-medium text-slate-800">: {{ patientData.ageGender }}</span></div>
+          <div class="flex min-w-0"><span class="w-14 shrink-0 text-slate-400 sm:w-20">UHID</span><span class="truncate font-mono font-medium text-slate-800">: {{ patientData.uhid }}</span></div>
+          <div class="flex min-w-0"><span class="w-14 shrink-0 text-slate-400 sm:w-20">OP No.</span><span class="truncate font-mono font-medium text-slate-800">: {{ patientData.opNumber }}</span></div>
+          <div class="flex min-w-0"><span class="w-14 shrink-0 text-slate-400 sm:w-20">Mobile</span><span class="truncate font-medium text-slate-800">: {{ patientData.mobile }}</span></div>
+        </div>
+      </div>
+
+      <!-- Order Information -->
+      <div class="col-span-1 rounded-lg border border-slate-200 bg-white p-2.5 shadow-sm sm:p-3 lg:col-span-4">
+        <div class="mb-2 flex items-center gap-1.5 border-b border-slate-100 pb-1.5 text-[11px] font-bold text-[#3e7d99]">
+          <svg class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+          </svg>
+          <span class="hidden sm:inline">Order Information</span>
+          <span class="sm:hidden">Order Info</span>
+        </div>
+        <div class="space-y-1 text-[10px] sm:text-[11px]">
+          <div class="flex min-w-0"><span class="w-16 shrink-0 text-slate-400 sm:w-24">Accession</span><span class="truncate font-mono font-bold text-slate-900">: {{ orderData.accessionNo }}</span></div>
+          <div class="flex min-w-0"><span class="w-16 shrink-0 text-slate-400 sm:w-24">Order Date</span><span class="truncate font-medium text-slate-800">: {{ orderData.orderDate }}</span></div>
+          <div class="flex min-w-0"><span class="w-16 shrink-0 text-slate-400 sm:w-24">Collected</span><span class="truncate font-medium text-slate-800">: {{ orderData.sampleCollected }}</span></div>
+          <div class="flex min-w-0"><span class="w-16 shrink-0 text-slate-400 sm:w-24">Sample</span><span class="truncate font-medium text-slate-800">: {{ orderData.sampleType }}</span></div>
+          <div class="flex min-w-0"><span class="w-16 shrink-0 text-slate-400 sm:w-24">Center</span><span class="truncate font-medium text-slate-800">: {{ orderData.collectionCenter }}</span></div>
+        </div>
+      </div>
+
+      <!-- Order Tests -->
+      <div class="col-span-1 rounded-lg border border-slate-200 bg-white p-2.5 shadow-sm sm:p-3 lg:col-span-3">
+        <div class="mb-2 flex items-center gap-1.5 border-b border-slate-100 pb-1.5 text-[11px] font-bold text-[#3e7d99]">
+          <svg class="h-3 w-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.03 0 1.9.693 2.166 1.638m-7.377 2.24a4.5 4.5 0 1115.03 0c.07.015.14.032.21.048a2.25 2.25 0 011.996 2.217V17.25a2.25 2.25 0 01-2.25 2.25H6.108a2.25 2.25 0 01-2.292-2.25V6.108c0-1.135.845-2.098 1.976-2.192a48.424 48.424 0 011.123-.08" />
+          </svg>
+          Order Tests ({{ orderTests.length }})
+        </div>
+        <div class="space-y-1.5 text-[10px] sm:text-[11px]">
+          <div *ngFor="let test of orderTests" class="flex items-center justify-between gap-1">
+            <span class="truncate font-semibold text-slate-800">{{ test.id }}. {{ test.name }}</span>
+            <span [ngClass]="test.status === 'In Progress' ? 'bg-green-50 text-green-700 border-green-200' : 'bg-slate-50 text-slate-500 border-slate-200'"
+                  class="ml-1 shrink-0 rounded-full border px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide">
+              {{ test.status }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accession & Status -->
+      <div class="col-span-1 rounded-lg border border-[#bae6fd] bg-[#f0f9ff] p-2.5 shadow-sm sm:p-3 lg:col-span-2">
+        <h4 class="mb-2 text-[10px] font-extrabold uppercase tracking-wider text-[#0369a1]">Accession & Status</h4>
+        <div class="space-y-1 text-[10px] sm:text-[11px]">
+          <div class="flex justify-between gap-1 border-b border-[#e0f2fe] pb-1">
+            <span class="shrink-0 text-slate-500">Accession</span>
+            <span class="truncate text-right font-mono font-bold text-slate-900">{{ orderData.accessionNo }}</span>
+          </div>
+          <div class="flex items-center justify-between gap-1 border-b border-[#e0f2fe] pb-1">
+            <span class="shrink-0 text-slate-500">Status</span>
+            <span class="rounded bg-[#dcfce7] px-1 py-0.5 text-[9px] font-bold text-green-700">In Progress</span>
+          </div>
+          <div class="flex justify-between gap-1 border-b border-[#e0f2fe] pb-1">
+            <span class="shrink-0 text-slate-500">Collected</span>
+            <span class="font-medium text-slate-800">Lab Tech</span>
+          </div>
+          <div class="flex justify-between gap-1">
+            <span class="shrink-0 text-slate-500">Dept</span>
+            <span class="font-medium text-slate-800">Hematology</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ═══ MAIN CONTENT: TABLE + SIDEBAR ═══ -->
+    <section class="grid grid-cols-1 gap-2.5 sm:gap-3 xl:grid-cols-12 xl:items-start">
+
+      <!-- Parameters Table -->
+      <div class="order-2 xl:order-1 xl:col-span-9">
+        <div class="flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+
+          <!-- Table Header Bar -->
+          <div class="bg-[#3e7d99] px-3 py-2 text-[10px] font-bold uppercase tracking-widest text-white">
+            Test Parameters Entrance Desk
+          </div>
+
+          <!-- Tab Buttons -->
+          <div class="flex flex-wrap gap-1.5 border-b border-slate-200 bg-slate-50 p-2.5">
+            <button *ngFor="let test of orderTests"
+                    type="button"
+                    (click)="setTab(test.code)"
+                    [ngClass]="activeTab === test.code
+                      ? 'bg-[#3e7d99] text-white shadow-md'
+                      : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-100'"
+                    class="rounded-md px-4 py-1.5 text-[11px] font-extrabold tracking-wide transition-all duration-200 focus:outline-none">
+              {{ test.code }}
+            </button>
+          </div>
+
+          <!-- Scrollable Table -->
+          <div class="w-full overflow-x-auto">
+            <table class="w-full min-w-[820px] border-collapse text-left text-[11px]">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <th class="px-3 py-2 font-bold">Parameter</th>
+                  <th class="w-20 px-2 py-2 text-center font-bold">Result</th>
+                  <th class="w-16 px-2 py-2 text-center font-bold">Unit</th>
+                  <th class="w-28 px-2 py-2 text-center font-bold">Ref. Range</th>
+                  <th class="w-36 px-2 py-2 text-center font-bold">Bio Ref. Interval</th>
+                  <th class="w-32 px-2 py-2 text-center font-bold">Method</th>
+                  <th class="w-24 px-2 py-2 text-center font-bold">Flag</th>
+                  <th class="w-20 px-2 py-2 text-center font-bold">Prev. Val.</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 bg-white">
+                <tr *ngFor="let param of getActiveParameters()" [ngClass]="getRowBgClass(param.flag)">
+                  <td class="whitespace-nowrap px-3 py-1.5 font-semibold text-slate-900">{{ param.name }}</td>
+                  <td class="whitespace-nowrap px-2 py-1.5 text-center">
+                    <input type="text" [(ngModel)]="param.result"
+                           class="w-16 rounded border border-slate-300 bg-white px-1.5 py-1 text-center text-[11px] font-semibold text-slate-800 shadow-sm focus:border-[#3e7d99] focus:outline-none focus:ring-1 focus:ring-[#3e7d99]" />
+                  </td>
+                  <td class="whitespace-nowrap px-2 py-1.5 text-center font-medium text-slate-500">{{ param.unit }}</td>
+                  <td class="whitespace-nowrap px-2 py-1.5 text-center font-medium text-slate-600">{{ param.referenceRange }}</td>
+                  <td class="whitespace-nowrap px-2 py-1.5 text-center font-medium text-slate-600">{{ param.bioRefInterval }}</td>
+                  <td class="whitespace-nowrap px-2 py-1.5 text-center font-medium text-slate-500">{{ param.method }}</td>
+                  <td class="whitespace-nowrap px-2 py-1.5 text-center">
+                    <select [(ngModel)]="param.flag" [ngClass]="getFlagSelectClasses(param.flag)">
+                      <option value="N">N (Normal)</option>
+                      <option value="H">H (High)</option>
+                      <option value="L">L (Low)</option>
+                      <option value="C">C (Critical)</option>
+                    </select>
+                  </td>
+                  <td class="whitespace-nowrap px-2 py-1.5 text-center font-mono font-medium text-slate-500">{{ param.previousValue }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ═══ SIDEBAR ═══ -->
+      <!-- On mobile/tablet: appears above table (order-1), 2×2 grid layout -->
+      <!-- On desktop xl: appears as right sidebar, single column -->
+      <aside class="order-1 xl:order-2 xl:col-span-3">
+        <!-- 2-col on mobile/tablet, 1-col on xl sidebar -->
+        <div class="grid grid-cols-2 gap-2 sm:gap-2.5 xl:flex xl:flex-col xl:gap-3">
+
+          <!-- Card 1: Reference & Flag Legend -->
+          <div class="rounded-lg border border-slate-200 bg-white p-2.5 shadow-sm sm:p-3">
+            <h3 class="mb-2 border-b border-slate-100 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-[#3e7d99]">
+              Reference & Flag Legend
+            </h3>
+            <div class="grid grid-cols-2 gap-1.5 text-[11px] font-medium text-slate-600">
+              <div class="flex items-center gap-1.5">
+                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded border border-green-200 bg-green-50 text-[10px] font-bold text-green-700">N</span>
+                <span>Normal</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded border border-orange-200 bg-orange-50 text-[10px] font-bold text-orange-700">H</span>
+                <span>High</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded border border-red-200 bg-red-50 text-[10px] font-bold text-red-700">L</span>
+                <span>Low</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="flex h-5 w-5 shrink-0 animate-pulse items-center justify-center rounded border border-purple-200 bg-purple-50 text-[10px] font-bold text-purple-700">C</span>
+                <span>Critical</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Remarks & Notes -->
+          <div class="rounded-lg border border-slate-200 bg-white p-2.5 shadow-sm sm:p-3">
+            <h3 class="mb-2 border-b border-slate-100 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-[#3e7d99]">
+              Remarks & Notes
+            </h3>
+            <div class="space-y-2">
+              <div>
+                <label class="mb-1 block text-[10px] font-bold uppercase tracking-wide text-slate-500">Technician Remarks</label>
+                <textarea [(ngModel)]="technicianRemarks"
+                          placeholder="Enter remarks if any...."
+                          rows="2"
+                          class="w-full resize-none rounded-md border border-slate-300 bg-white p-1.5 text-[11px] transition focus:border-[#3e7d99] focus:outline-none focus:ring-1 focus:ring-[#3e7d99]"></textarea>
+              </div>
+              <div>
+                <label class="mb-1 block text-[10px] font-bold uppercase tracking-wide text-slate-500">
+                  Internal Notes <span class="text-[9px] normal-case font-normal text-slate-400">(Not on report)</span>
+                </label>
+                <textarea [(ngModel)]="internalNotes"
+                          placeholder="Enter internal notes"
+                          rows="2"
+                          class="w-full resize-none rounded-md border border-slate-300 bg-white p-1.5 text-[11px] transition focus:border-[#3e7d99] focus:outline-none focus:ring-1 focus:ring-[#3e7d99]"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Result History -->
+          <div class="rounded-lg border border-slate-200 bg-white p-2.5 shadow-sm sm:p-3">
+            <h3 class="mb-2 border-b border-slate-100 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-[#3e7d99]">
+              Result History ({{ activeTab }})
+            </h3>
+            <div class="space-y-1">
+              <div *ngFor="let audit of getActiveHistory()"
+                   class="flex flex-col rounded border border-slate-100 bg-slate-50 p-1.5 text-[10px] text-slate-600 sm:flex-row sm:items-center sm:justify-between">
+                <span class="font-mono">{{ audit.date }} {{ audit.time }}</span>
+                <span class="font-semibold text-slate-800">{{ audit.operator }}</span>
+              </div>
+            </div>
+            <button type="button" (click)="openHistoryModal()"
+                    class="mt-2 inline-block cursor-pointer border-0 bg-transparent p-0 text-[10px] font-bold text-[#3e7d99] hover:underline">
+              View More History &gt;
+            </button>
+          </div>
+
+          <!-- Card 4: Next Action -->
+          <div class="flex flex-col gap-2 rounded-lg border border-amber-200 bg-amber-50 p-2.5 shadow-sm sm:p-3">
+            <div>
+              <h3 class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">Next Action</h3>
+              <div class="mt-1.5 flex items-start gap-1.5 text-[11px] text-amber-700">
+                <svg class="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                </svg>
+                <p class="font-medium leading-snug">Please review all values before submitting for verification</p>
+              </div>
+            </div>
+            <div class="mt-auto flex flex-col gap-1.5 border-t border-amber-200 pt-2">
+              <button type="button" (click)="executeCancel()"
+                      class="w-full rounded-md border border-slate-300 bg-white py-1.5 text-[11px] font-bold text-slate-700 shadow-sm transition hover:bg-slate-100 focus:outline-none">
+                Cancel
+              </button>
+              <button type="button" (click)="executeVerificationSubmit()"
+                      class="w-full rounded-md bg-[#3e7d99] py-2 text-[11px] font-bold text-white shadow-md transition hover:bg-[#346880] focus:outline-none focus:ring-2 focus:ring-[#3e7d99]/50">
+                Submit for Verification
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+    </section>
+
+    <!-- ═══ BOTTOM: ATTACHMENTS + VERIFIER COMMENT ═══ -->
+    <!-- Properly aligned under the table column only on desktop -->
+    <section class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3 xl:grid-cols-12">
+
+      <!-- Attachments — aligns under table (9 cols) -->
+      <div class="rounded-lg border border-slate-200 bg-white p-2.5 shadow-sm sm:p-3 sm:col-span-1 xl:col-span-4">
+        <h4 class="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+          Attachments <span class="text-[9px] font-normal normal-case text-slate-400">(Optional)</span>
+        </h4>
+        <input type="file" #fileInput (change)="onFileSelected($event)" class="hidden" accept=".jpg,.jpeg,.png,.pdf" />
+        <div (click)="fileInput.click()"
+             class="flex min-h-[80px] w-full cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 p-3 text-center transition duration-150 hover:bg-slate-100">
+          <svg class="mb-1 h-5 w-5 text-[#3e7d99]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+          </svg>
+          <p class="max-w-full break-words px-1 text-[11px] font-bold text-[#3e7d99]">{{ selectedFileName || 'Click to upload' }}</p>
+          <p class="mt-0.5 text-[10px] text-slate-400">JPG, PNG, PDF up to 2MB</p>
+        </div>
+      </div>
+
+      <!-- Comment for Verifier -->
+      <div class="rounded-lg border border-slate-200 bg-white p-2.5 shadow-sm sm:p-3 sm:col-span-1 xl:col-span-5">
+        <h4 class="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-[#3e7d99]">Comment for Verifier</h4>
+        <textarea [(ngModel)]="verifierComment"
+                  placeholder="Add a comment for verifier (optional)....."
+                  class="min-h-[80px] w-full resize-none rounded-lg border border-slate-300 bg-white p-2 text-[11px] text-slate-700 transition focus:border-[#3e7d99] focus:outline-none focus:ring-1 focus:ring-[#3e7d99]"></textarea>
+      </div>
+
+    </section>
+
+  </div>
+</div>
+
+<!-- ═══ HISTORY MODAL ═══ -->
+<div *ngIf="isHistoryModalOpen" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-3 backdrop-blur-sm">
+  <div class="w-full max-w-lg overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl animate-in fade-in zoom-in-95 duration-150">
+    <div class="flex items-center justify-between bg-[#3e7d99] px-3 py-2.5 text-white">
+      <h3 class="text-xs font-bold uppercase tracking-wider">Extended Audit History Log ({{ activeTab }})</h3>
+      <button (click)="closeHistoryModal()" class="rounded p-1 text-white transition hover:bg-white/10">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="max-h-[60vh] overflow-y-auto p-3 space-y-2">
+      <div *ngFor="let audit of getActiveHistory(); let idx = index"
+           class="rounded-r-lg border-l-2 border-[#3e7d99] bg-slate-50 p-2.5 shadow-sm">
+        <div class="mb-1 flex items-center justify-between text-[11px] text-slate-500">
+          <span class="font-mono font-bold text-slate-700">{{ audit.date }} - {{ audit.time }}</span>
+          <span class="rounded bg-[#e8f0f4] px-1.5 py-0.5 text-[10px] font-semibold text-[#3e7d99]">Stage {{ idx + 1 }}</span>
+        </div>
+        <p class="text-[11px] font-bold text-slate-800">Operator: {{ audit.operator }}</p>
+        <p class="mt-1 rounded border border-slate-100 bg-white p-1.5 text-[11px] font-medium text-slate-600">{{ audit.details || 'No detailed trace comments available.' }}</p>
+      </div>
+    </div>
+    <div class="border-t border-slate-100 bg-slate-50 px-3 py-2.5 text-right">
+      <button type="button" (click)="closeHistoryModal()"
+              class="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-bold text-slate-700 shadow-sm hover:bg-slate-100">
+        Close History Log Viewer
+      </button>
+    </div>
+  </div>
+</div>

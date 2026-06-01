@@ -1,0 +1,597 @@
+<!-- ═══════════════════════════════════════════════════════════════
+     HMS Dashboard  ·  dashboard.component.html  (Updated)
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="dashboard-wrapper">
+  <div class="page-content">
+
+
+    <!-- ══ ROW 1: KPI CARDS ══ -->
+    <section class="dash-row dash-row--6">
+      <div *ngFor="let card of kpiCards; trackBy: trackById" class="card kpi-card">
+        <div class="kpi-header">
+          <div class="kpi-icon" [style.background]="card.bgColor">
+            <ng-container *ngIf="card.iconType === 'users'">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" [attr.stroke]="card.iconColor"
+                stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </ng-container>
+            <ng-container *ngIf="card.iconType === 'clipboard'">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" [attr.stroke]="card.iconColor"
+                stroke-width="2">
+                <rect x="2" y="7" width="20" height="14" rx="2" />
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+                <line x1="12" y1="12" x2="12" y2="16" />
+                <line x1="10" y1="14" x2="14" y2="14" />
+              </svg>
+            </ng-container>
+            <ng-container *ngIf="card.iconType === 'home'">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" [attr.stroke]="card.iconColor"
+                stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+            </ng-container>
+            <ng-container *ngIf="card.iconType === 'activity'">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" [attr.stroke]="card.iconColor"
+                stroke-width="2">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+              </svg>
+            </ng-container>
+            <ng-container *ngIf="card.iconType === 'users2'">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" [attr.stroke]="card.iconColor"
+                stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </ng-container>
+            <ng-container *ngIf="card.iconType === 'dollar'">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" [attr.stroke]="card.iconColor"
+                stroke-width="2">
+                <line x1="12" y1="1" x2="12" y2="23" />
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+            </ng-container>
+          </div>
+          <span class="kpi-label">{{ card.title }}</span>
+        </div>
+        <div class="kpi-value">{{ card.value }}</div>
+        <div class="kpi-change" [ngClass]="card.change >= 0 ? 'positive' : 'negative'">
+          <svg *ngIf="card.change >= 0" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.5">
+            <polyline points="18 15 12 9 6 15" />
+          </svg>
+          <svg *ngIf="card.change < 0" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.5">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+          {{ card.change | number:'1.1-1' }}%
+          <span class="kpi-change-sub">{{ card.changeLabel }}</span>
+        </div>
+        <svg class="kpi-chart" viewBox="0 0 120 44" preserveAspectRatio="none">
+          <polygon [attr.points]="getChartFillPoints(card.chartPoints)" [attr.fill]="card.chartFill" stroke="none" />
+          <polyline [attr.points]="card.chartPoints" fill="none" [attr.stroke]="card.strokeColor" stroke-width="2" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ══ ROW 2: SECONDARY STATS ══ -->
+    <section class="dash-row dash-row--6">
+      <div *ngFor="let stat of statCards; trackBy: trackByIndex" class="card stat-card">
+        <div class="stat-icon" [style.background]="stat.iconBg">
+          <ng-container *ngIf="stat.iconType === 'clock' || stat.iconType === 'clock2'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" [attr.stroke]="stat.iconStroke"
+              stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          </ng-container>
+          <ng-container *ngIf="stat.iconType === 'bed'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" [attr.stroke]="stat.iconStroke"
+              stroke-width="2">
+              <path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 16h20M7 8v4" />
+            </svg>
+          </ng-container>
+          <ng-container *ngIf="stat.iconType === 'usercheck'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" [attr.stroke]="stat.iconStroke"
+              stroke-width="2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <polyline points="16 11 18 13 22 9" />
+            </svg>
+          </ng-container>
+          <ng-container *ngIf="stat.iconType === 'alert' || stat.iconType === 'alert2'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" [attr.stroke]="stat.iconStroke"
+              stroke-width="2">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+          </ng-container>
+        </div>
+        <div class="stat-body">
+          <div class="stat-title">{{ stat.title }}</div>
+          <div class="stat-value">{{ stat.value }}</div>
+          <div class="stat-sub" [ngClass]="stat.subtextClass">{{ stat.subtext }}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ ROW 3: AI Insights | Bed Mgmt | Alerts ══ -->
+    <section class="dash-row dash-row--3">
+
+      <!-- AI Clinical Insights -->
+      <div class="card panel-card">
+        <div class="panel-header">
+          <span class="panel-title">AI Clinical Insights</span>
+        </div>
+        <div class="insights-body">
+          <div class="insights-box">
+            <div class="insights-box-title">High Risk Patients</div>
+            <div class="insights-box-sub">(All Prediction)</div>
+            <div *ngFor="let p of riskPatients; trackBy: trackByIndex" class="risk-row">
+              <div class="risk-left">
+                <div class="risk-avatar" [style.background]="p.avatarBg" [style.color]="p.avatarText">{{ p.initials }}
+                </div>
+                <div>
+                  <div class="risk-name">{{ p.name }}</div>
+                  <div class="risk-loc">{{ p.location }}</div>
+                </div>
+              </div>
+              <span [ngClass]="getRiskBadgeClass(p.risk)">{{ p.risk }}</span>
+            </div>
+            <button class="view-all-link">View All →</button>
+          </div>
+          <div class="insights-box">
+            <div class="insights-box-title">Drug Infection Alert</div>
+            <div *ngFor="let d of drugAlerts; trackBy: trackByIndex" class="drug-row">
+              <div class="drug-header">
+                <span class="drug-name">{{ d.drugs }}</span>
+                <span [ngClass]="getRiskBadgeClass(d.risk)">{{ d.risk }}</span>
+              </div>
+              <div class="drug-desc">{{ d.description }}</div>
+            </div>
+            <button class="view-all-link">View All →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bed Management -->
+      <div class="card panel-card">
+        <div class="panel-header">
+          <span class="panel-title">Bed Management</span>
+          <button class="panel-link">View Full Map →</button>
+        </div>
+        <div class="bed-body">
+          <select [(ngModel)]="selectedFloor" class="bed-select">
+            <option value="floor2">Floor 2 – General Ward</option>
+            <option value="floor1">Floor 1 – ICU</option>
+            <option value="floor3">Floor 3 – Pediatrics</option>
+          </select>
+          <div class="bed-grid">
+            <div *ngFor="let bed of beds; trackBy: trackByIndex" class="bed-cell" [ngClass]="getBedClass(bed.status)">
+              {{ bed.number }}
+            </div>
+          </div>
+          <div class="bed-legend">
+            <div class="legend-item"><span class="legend-dot dot-available"></span>Available</div>
+            <div class="legend-item"><span class="legend-dot dot-occupied"></span>Occupied</div>
+            <div class="legend-item"><span class="legend-dot dot-cleaning"></span>Cleaning</div>
+            <div class="legend-item"><span class="legend-dot dot-isolation"></span>Isolation</div>
+            <div class="legend-item"><span class="legend-dot dot-reserved"></span>Reserved</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Critical Alerts -->
+      <div class="card panel-card">
+        <div class="panel-header">
+          <span class="panel-title">Bed Management</span>
+        </div>
+        <div class="alerts-body">
+          <div *ngFor="let alert of criticalAlerts; trackBy: trackByIndex" class="alert-card-item"
+            [ngClass]="getAlertClass(alert.severity)">
+            <div class="alert-icon" [ngClass]="getAlertIconBg(alert.severity)">
+              <ng-container *ngIf="alert.iconType === 'home'">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  [attr.stroke]="getAlertIconStroke(alert.severity)" stroke-width="2">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                </svg>
+              </ng-container>
+              <ng-container *ngIf="alert.iconType === 'circle-alert'">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  [attr.stroke]="getAlertIconStroke(alert.severity)" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+              </ng-container>
+              <ng-container *ngIf="alert.iconType === 'heart'">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  [attr.stroke]="getAlertIconStroke(alert.severity)" stroke-width="2">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+              </ng-container>
+              <ng-container *ngIf="alert.iconType === 'activity'">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  [attr.stroke]="getAlertIconStroke(alert.severity)" stroke-width="2">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                </svg>
+              </ng-container>
+            </div>
+            <div class="alert-content">
+              <div class="alert-top">
+                <span class="alert-title" [ngClass]="getAlertTitleClass(alert.severity)">{{ alert.title }}</span>
+                <span class="alert-time">{{ alert.time }}</span>
+              </div>
+              <div class="alert-desc">{{ alert.description }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══ ROW 4: Patient Flow | Quick Actions | Sidebar ══ -->
+    <section class="dash-row dash-row--flow">
+
+      <!-- Patient Flow -->
+      <div class="card flow-card">
+        <div class="panel-header">
+          <span class="panel-title">Patient Flow (OPD)</span>
+          <span class="flow-scroll-badge">← Scroll →</span>
+        </div>
+        <div class="flow-body">
+          <div class="flow-track">
+            <div *ngFor="let col of workflowColumns; trackBy: trackByIndex" class="flow-col">
+              <div class="flow-col-header">
+                <span class="flow-col-title">{{ col.title }}</span>
+                <div class="flow-col-count">
+                  <span class="flow-dot" [ngClass]="col.dotClass"></span>
+                  <span>{{ col.count }} Patients</span>
+                </div>
+              </div>
+              <div class="flow-col-list">
+                <div *ngFor="let p of col.patients; trackBy: trackByIndex" class="patient-card">
+                  <div class="patient-name">{{ p.name }}</div>
+                  <div class="patient-meta">
+                    <span class="patient-ref">{{ p.ref }}</span>
+                    <span class="patient-dur">{{ p.duration ?? '–' }}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flow-col-footer">
+                <button type="button" class="view-all-link">View All →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="card quick-actions-card">
+        <div class="panel-header">
+          <span class="panel-title">Quick Actions</span>
+        </div>
+      
+        <div class="actions-body">
+      
+          <button
+            *ngFor="let action of quickActions; trackBy: trackByIndex"
+            class="action-btn"
+            [ngClass]="action.hoverClass"
+          >
+      
+            <!-- ICON -->
+            <div
+              class="action-icon"
+              [style.background]="action.iconBg"
+            >
+      
+              <!-- USER PLUS -->
+              <ng-container *ngIf="action.iconType === 'user-plus'">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  [attr.stroke]="action.iconStroke"
+                  stroke-width="2"
+                >
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <line x1="19" y1="8" x2="19" y2="14" />
+                  <line x1="22" y1="11" x2="16" y2="11" />
+                </svg>
+              </ng-container>
+      
+              <!-- CALENDAR -->
+              <ng-container *ngIf="action.iconType === 'calendar'">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  [attr.stroke]="action.iconStroke"
+                  stroke-width="2"
+                >
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+              </ng-container>
+      
+              <!-- HOSPITAL -->
+              <ng-container *ngIf="action.iconType === 'hospital'">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  [attr.stroke]="action.iconStroke"
+                  stroke-width="2"
+                >
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                  <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+              </ng-container>
+      
+              <!-- FLASK -->
+              <ng-container *ngIf="action.iconType === 'flask'">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  [attr.stroke]="action.iconStroke"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"
+                  />
+                </svg>
+              </ng-container>
+      
+              <!-- FILE TEXT -->
+              <ng-container *ngIf="action.iconType === 'file-text'">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  [attr.stroke]="action.iconStroke"
+                  stroke-width="2"
+                >
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+              </ng-container>
+      
+              <!-- LOG OUT -->
+              <ng-container *ngIf="action.iconType === 'log-out'">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  [attr.stroke]="action.iconStroke"
+                  stroke-width="2"
+                >
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                  <polyline points="16 17 21 12 16 7" />
+                  <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+              </ng-container>
+      
+              <!-- ACTIVITY -->
+              <ng-container *ngIf="action.iconType === 'activity'">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  [attr.stroke]="action.iconStroke"
+                  stroke-width="2"
+                >
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                </svg>
+              </ng-container>
+      
+              <!-- CLIPBOARD -->
+              <ng-container *ngIf="action.iconType === 'clipboard'">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  [attr.stroke]="action.iconStroke"
+                  stroke-width="2"
+                >
+                  <rect x="8" y="2" width="8" height="4" rx="1" />
+                  <path
+                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"
+                  />
+                </svg>
+              </ng-container>
+      
+            </div>
+      
+            <!-- LABEL -->
+            <span class="action-label">
+              {{ action.label }}
+            </span>
+      
+          </button>
+      
+        </div>
+      </div>
+
+      <!-- Sidebar Stack -->
+      <div class="sidebar-stack">
+        <!-- Ambulance -->
+        <div class="card sidebar-card">
+          <div class="panel-header">
+            <span class="panel-title">Live Ambulance Tracking</span>
+          </div>
+          <div class="amb-map">
+            <svg width="100%" height="100%" viewBox="0 0 300 110" preserveAspectRatio="xMidYMid slice">
+              <rect width="300" height="110" fill="#e8edf4" />
+              <line x1="0" y1="55" x2="300" y2="55" stroke="#fff" stroke-width="5" />
+              <line x1="150" y1="0" x2="150" y2="110" stroke="#fff" stroke-width="5" />
+              <line x1="0" y1="27" x2="300" y2="27" stroke="#f0f4f8" stroke-width="2" />
+              <line x1="0" y1="83" x2="300" y2="83" stroke="#f0f4f8" stroke-width="2" />
+              <line x1="75" y1="0" x2="75" y2="110" stroke="#f0f4f8" stroke-width="2" />
+              <line x1="225" y1="0" x2="225" y2="110" stroke="#f0f4f8" stroke-width="2" />
+              <rect x="8" y="8" width="60" height="15" rx="2" fill="#d1dce8" />
+              <rect x="8" y="34" width="60" height="15" rx="2" fill="#d1dce8" />
+              <rect x="8" y="60" width="60" height="15" rx="2" fill="#d1dce8" />
+              <rect x="160" y="8" width="60" height="15" rx="2" fill="#d1dce8" />
+              <rect x="160" y="60" width="60" height="15" rx="2" fill="#d1dce8" />
+              <polyline points="50,88 100,88 100,55 200,55 200,29 255,29" stroke="#3b82f6" stroke-width="2.5"
+                stroke-dasharray="6,4" fill="none" />
+              <circle cx="185" cy="55" r="8" fill="#ef4444" opacity="0.9" />
+              <circle cx="185" cy="55" r="4" fill="#fff" />
+              <rect x="243" y="21" width="22" height="15" rx="3" fill="#1e5fa8" />
+              <text x="254" y="32" text-anchor="middle" fill="white" font-size="9" font-weight="bold">H</text>
+            </svg>
+            <div class="amb-badge"><span class="live-dot"></span>LIVE</div>
+            <div class="amb-info">
+              <div class="amb-id">AMB-01 234</div>
+              <div class="amb-eta">ETA 12 min</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activities -->
+        <div class="card sidebar-card">
+          <div class="panel-header">
+            <span class="panel-title">Recent Activities</span>
+          </div>
+          <div class="activities-body">
+            <div *ngFor="let act of activities; trackBy: trackByIndex" class="activity-row">
+              <div class="activity-icon" [style.background]="act.iconBg">
+                <ng-container *ngIf="act.iconType === 'user'">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" [attr.stroke]="act.iconStroke"
+                    stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                </ng-container>
+                <ng-container *ngIf="act.iconType === 'check'">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" [attr.stroke]="act.iconStroke"
+                    stroke-width="2">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </ng-container>
+                <ng-container *ngIf="act.iconType === 'activity'">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" [attr.stroke]="act.iconStroke"
+                    stroke-width="2">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                  </svg>
+                </ng-container>
+                <ng-container *ngIf="act.iconType === 'dollar'">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" [attr.stroke]="act.iconStroke"
+                    stroke-width="2">
+                    <line x1="12" y1="1" x2="12" y2="23" />
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                  </svg>
+                </ng-container>
+              </div>
+              <div class="activity-text">
+                <div class="activity-title">{{ act.title }}</div>
+                <div class="activity-line">{{ act.line1 }}</div>
+                <div class="activity-line">{{ act.line2 }}</div>
+              </div>
+            </div>
+            <button class="view-all-link" style="margin-top:0.4rem;">View All →</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══ ROW 5: Performance | Revenue | Departments ══ -->
+    <section class="dash-row dash-row--3">
+
+      <!-- Hospital Performance -->
+      <div class="card panel-card">
+        <div class="panel-header">
+          <span class="panel-title">Hospital Performance <span class="panel-title-sub">(This Month)</span></span>
+        </div>
+        <div class="perf-body">
+          <div *ngFor="let ring of progressRings; trackBy: trackByIndex" class="ring-wrap">
+            <div class="ring-container">
+              <svg width="68" height="68" viewBox="0 0 68 68" class="ring-svg-el">
+                <circle cx="34" cy="34" r="28" fill="none" stroke="#e2e8f0" stroke-width="6" />
+                <circle cx="34" cy="34" r="28" fill="none" [attr.stroke]="ring.stroke" stroke-width="6"
+                  stroke-dasharray="175.93" [attr.stroke-dashoffset]="ring.dashoffset" stroke-linecap="round" />
+              </svg>
+              <div class="ring-label-inside">{{ ring.percent }}%</div>
+            </div>
+            <div class="ring-sub">{{ ring.label }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Revenue -->
+      <div class="card panel-card">
+        <div class="revenue-body">
+          <div class="revenue-title">Revenue Overview</div>
+          <div class="revenue-metrics">
+            <div *ngFor="let m of revenueMetrics; trackBy: trackByIndex" class="rev-metric">
+              <div class="rev-value">{{ m.value }}</div>
+              <div class="rev-label">{{ m.label }}</div>
+              <div class="rev-change">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="18 15 12 9 6 15" />
+                </svg>
+                {{ m.change }}%
+              </div>
+            </div>
+          </div>
+          <svg width="100%" height="60" viewBox="0 0 280 60" preserveAspectRatio="none">
+            <rect x="10" y="20" width="20" height="40" rx="3" fill="#bfdbfe" />
+            <rect x="40" y="10" width="20" height="50" rx="3" fill="#3b82f6" />
+            <rect x="70" y="25" width="20" height="35" rx="3" fill="#bfdbfe" />
+            <rect x="100" y="15" width="20" height="45" rx="3" fill="#3b82f6" />
+            <rect x="130" y="5" width="20" height="55" rx="3" fill="#1e5fa8" />
+            <rect x="160" y="18" width="20" height="42" rx="3" fill="#bfdbfe" />
+            <rect x="190" y="12" width="20" height="48" rx="3" fill="#3b82f6" />
+            <rect x="220" y="8" width="20" height="52" rx="3" fill="#1e5fa8" />
+            <rect x="250" y="20" width="20" height="40" rx="3" fill="#bfdbfe" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Departments -->
+      <div class="card panel-card">
+        <div class="dept-body">
+          <div class="dept-title">Top Departments <span class="dept-sub">(By Revenue)</span></div>
+          <div *ngFor="let dept of departments; trackBy: trackByIndex" class="dept-row">
+            <div class="dept-meta">
+              <div class="dept-left">
+                <div class="dept-rank">{{ dept.rank }}</div>
+                <div class="dept-name">{{ dept.name }}</div>
+              </div>
+              <div class="dept-pct">{{ dept.percent }}%</div>
+            </div>
+            <div class="dept-bar-track">
+              <div class="dept-bar-fill" [style.width.%]="dept.percent" [style.background]="dept.barColor"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+</div>

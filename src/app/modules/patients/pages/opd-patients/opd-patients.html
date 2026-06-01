@@ -1,0 +1,454 @@
+<div class="min-h-screen bg-[#f4f7fa] p-3 mx-auto max-w-[1600px] text-[#335363] font-sans antialiased">
+  <div class="mb-2">
+    <h1 class="m-0 color-[#3f7994] text-dec-none text-xl font-bold tracking-tight">OP Patient Assessment Record</h1>
+  </div>
+
+  <div class="bg-white border border-[#dbe4ec] rounded shadow-[0_12px_30px_rgba(63,121,148,0.06)] p-3 flex flex-col gap-3.5">
+    
+    <section class="bg-white border border-[#c8d7e3] rounded overflow-hidden">
+      <div class="inline-flex items-center min-h-[28px] px-3.5 bg-[#3f7994] text-white text-[0.8rem] font-bold tracking-wider uppercase rounded-br-xl">
+        Patient Information
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[1.1fr_1.4fr_1.1fr_1.4fr] gap-4 p-3 bg-white">
+        <div class="flex flex-col gap-2">
+          <div class="flex flex-col gap-0.5">
+            <label class="text-[#7091a5] text-[0.74rem] font-bold">MR No.</label>
+            <span class="text-[#3f7994] text-[0.84rem] font-bold">{{ patientData.mrNo }}</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <label class="text-[#7091a5] text-[0.74rem] font-bold">Name</label>
+            <span class="text-[#222222] text-[0.84rem] font-bold">{{ patientData.name }}</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <label class="text-[#7091a5] text-[0.74rem] font-bold">Age / Gender</label>
+            <span class="text-[#1a313d] text-[0.84rem] font-semibold">{{ patientData.ageGender }}</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <label class="text-[#7091a5] text-[0.74rem] font-bold">Phone No.</label>
+            <span class="text-[#1a313d] text-[0.84rem] font-semibold">{{ patientData.phone }}</span>
+          </div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <div class="flex flex-col gap-0.5">
+            <label class="text-[#7091a5] text-[0.74rem] font-bold">Address</label>
+            <p class="m-0 text-[#222222] text-[0.82rem] font-bold culinary line-clamp-2 leading-snug">{{ patientData.address }}</p>
+          </div>
+          <div class="mt-0.5 p-3 pb-2.5 border border-[#d5e1ec] rounded relative bg-[#fafbfc]">
+            <span class="absolute -top-2 left-2 bg-white px-1 text-[0.68rem] font-bold uppercase text-[#3f7994]">Guardian</span>
+            <div class="grid grid-cols-1 sm:grid-cols-[1.2fr_1fr] gap-2">
+              <div class="flex flex-col gap-0.5">
+                <label class="text-[#7091a5] text-[0.72rem] font-bold">Guardian Name</label>
+                <input type="text" value="Mrs Jane Doe" class="w-full border border-[#cbdbe6] rounded px-2 py-1 text-[0.84rem]
+                 text-[#222] bg-white focus:outline-none focus:border-[#3f7994] focus:ring-2 focus:ring-[#3f7994]/10" />
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <label class="text-[#7091a5] text-[0.72rem] font-bold">Relation to Patient</label>
+                <select class="w-full border border-[#cbdbe6] rounded px-2 py-1 text-[0.84rem] text-[#222] bg-white focus:outline-none
+                 focus:border-[#3f7994] focus:ring-2 focus:ring-[#3f7994]/10">
+                  <option *ngFor="let relation of relations">{{ relation }}</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <div class="flex flex-col gap-0.5">
+            <label class="text-[#7091a5] text-[0.74rem] font-bold">Visit Type</label>
+            <span class="text-[#1a313d] text-[0.84rem] uppercase font-bold text-[#3f7994]">{{ patientData.visitType }}</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <label class="text-[#7091a5] text-[0.74rem] font-bold">Visit Date & Time</label>
+            <span class="text-[#1a313d] text-[0.84rem] font-semibold">{{ patientData.visitDateTime }}</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <label class="text-[#7091a5] text-[0.74rem] font-bold">Consult No.</label>
+            <span class="text-[#1a313d] text-[0.84rem] font-semibold">{{ patientData.consultNo }}</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <div class="flex flex-col gap-0.5">
+            <label class="text-[#7091a5] text-[0.74rem] font-bold">Consult Of</label>
+            <span class="text-[#2c5266] text-[0.9rem] font-bold">{{ patientData.consultDoctor }}</span>
+            <span class="text-[#557282] text-[0.74rem] leading-tight font-semibold">{{ patientData.doctorQualifications }}</span>
+          </div>
+          <div class="inline-flex items-center w-fit px-2 py-0.5 rounded-[2px] bg-[#ebf2f6] text-[#2c5266] text-[0.72rem] font-bold">
+            REGD.NO: {{ patientData.regdNo }}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[1.4fr_0.8fr] gap-3">
+      
+      <section class="bg-white border border-[#c8d7e3] rounded overflow-hidden">
+        <div class="inline-flex items-center min-h-[28px] px-3.5 bg-[#3f7994] text-white text-[0.8rem] font-bold tracking-wider uppercase rounded-br-xl">
+          Case History
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3">
+          <div class="flex flex-col gap-2.5">
+            <div class="flex flex-col gap-0.5">
+              <label class="text-[#7091a5] text-[0.74rem] font-bold">Chief Complaint</label>
+              <textarea class="w-full border border-[#cbdbe6] rounded px-2 py-1 text-[0.84rem] text-[#222] bg-white h-[72px] 
+              resize-none focus:outline-none focus:border-[#3f7994]" placeholder="100/60 mmHg"></textarea>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <label class="text-[#7091a5] text-[0.74rem] font-bold">Allergies</label>
+              <select class="w-full border border-[#cbdbe6] rounded px-2 py-1 text-[0.84rem] text-[#222] bg-white focus:outline-none
+               focus:border-[#3f7994]">
+                <option *ngFor="let option of allergyOptions">{{ option }}</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <label class="text-[#7091a5] text-[0.74rem] font-bold">Pertinent Family History</label>
+              <select class="w-full border border-[#cbdbe6] rounded px-2 py-1 text-[0.84rem] text-[#222] bg-white focus:outline-none
+               focus:border-[#3f7994]">
+                <option *ngFor="let option of familyHistoryOptions">{{ option }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="flex flex-col gap-0.5">
+                <label class="text-[#7091a5] text-[0.74rem] font-bold">Pt. Type</label>
+                <select class="w-full border border-[#cbdbe6] rounded px-2 py-1 text-[0.84rem] text-[#222]
+                 bg-white focus:outline-none focus:border-[#3f7994]">
+                  <option *ngFor="let type of ptTypes">{{ type }}</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <label class="text-[#7091a5] text-[0.74rem] font-bold">BP</label>
+                <input type="text" value="100/60 mmHg" class="w-full border border-[#cbdbe6] rounded px-2 py-1 text-[0.84rem]
+                 text-[#222] bg-white focus:outline-none focus:border-[#3f7994]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="flex flex-col gap-0.5">
+                <label class="text-[#7091a5] text-[0.74rem] font-bold">Pulse</label>
+                <input type="text" value="117 /mts" class="w-full border border-[#cbdbe6] rounded px-2 py-1 text-[0.84rem]
+                 text-[#222] bg-white focus:outline-none focus:border-[#3f7994]" />
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <label class="text-[#7091a5] text-[0.74rem] font-bold">Wt.</label>
+                <input type="text" placeholder="Enter weight" class="w-full border border-[#cbdbe6] rounded 
+                px-2 py-1 text-[0.84rem] text-[#222] bg-white focus:outline-none focus:border-[#3f7994]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="flex flex-col gap-0.5">
+                <label class="text-[#7091a5] text-[0.74rem] font-bold">Height</label>
+                <input type="text" placeholder="Enter height" class="w-full border border-[#cbdbe6] 
+                rounded px-2 py-1 text-[0.84rem] text-[#222] bg-white focus:outline-none focus:border-[#3f7994]" />
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <label class="text-[#7091a5] text-[0.74rem] font-bold">R.R.</label>
+                <input type="text" placeholder="Enter RR" class="w-full border border-[#cbdbe6] rounded px-2 py-1 text-[0.84rem]
+                 text-[#222] bg-white focus:outline-none focus:border-[#3f7994]" />
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-0.5">
+              <label class="text-[#7091a5] text-[0.74rem] font-bold">Temperature</label>
+              <input type="text" placeholder="Enter Temperature" class="w-full border border-[#cbdbe6] rounded px-2 py-1
+               text-[0.84rem] text-[#222] bg-white focus:outline-none focus:border-[#3f7994]" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="flex flex-col gap-2.5">
+        
+        <section class="bg-white border border-[#c8d7e3] rounded overflow-hidden">
+          <div class="inline-flex items-center min-h-[28px] px-3.5 bg-[#3f7994] text-white text-[0.8rem] 
+          font-bold tracking-wider uppercase rounded-br-xl">
+            Case History
+          </div>
+
+          <div class="p-3.5 pt-2.5 pb-2.5 grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2">
+            <div class="flex flex-col gap-0.5">
+              <label class="text-[#7091a5] text-[0.74rem] font-bold">Ref. Doctor</label>
+              <select class="w-full border border-[#cbdbe6] rounded px-2 py-1.5 text-[0.86rem] text-[#222]
+               bg-white focus:outline-none">
+                <option *ngFor="let doctor of doctors">{{ doctor }}</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <label class="text-[#7091a5] text-[0.74rem] font-bold">UMR No.</label>
+              <input type="text" value="UMR2008934522" class="w-full border border-[#cbdbe6] rounded px-2 py-1.5 text-[0.86rem] 
+              
+              text-[#555] bg-[#f5f8fa]" readonly />
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <label class="text-[#7091a5] text-[0.74rem] font-bold">Date</label>
+              <input type="text" value="08-Apr-2023" class="w-full border border-[#cbdbe6] rounded px-2 py-1.5 text-[0.86rem]
+               text-[#555] bg-[#f5f8fa]" readonly />
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <label class="text-[#7091a5] text-[0.74rem] font-bold">Consult No.</label>
+              <input type="text" value="OP234522335567" class="w-full border border-[#cbdbe6] rounded px-2
+               py-1.5 text-[0.86rem]
+               text-[#555] bg-[#f5f8fa]" readonly />
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-white border border-[#c8d7e3] rounded overflow-hidden">
+          <div class="inline-flex items-center min-h-[28px] px-3.5 bg-[#3f7994] text-white text-[0.8rem] 
+          font-bold tracking-wider
+          uppercase rounded-br-xl">
+            Quick Vitals
+          </div>
+
+          <div class="px-3.5 py-2 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-0">
+            <div class="flex items-center justify-between py-1.5 border-b border-[#edf2f6]">
+              <span class="text-[#3f7994] text-[0.8rem] font-bold">BP</span>
+              <div class="flex items-center justify-end gap-1.5">
+                <span class="min-w-[65px] px-1.5 py-1 rounded border border-[#cbdbe6] text-[#222]
+                 bg-white text-[0.8rem] font-semibold text-center">100/60</span>
+                <span class="text-[#718fa2] text-[0.75rem] w-[42px] text-left">mmHg</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between py-1.5 border-b border-[#edf2f6]">
+              <span class="text-[#3f7994] text-[0.8rem] font-bold">Pulse</span>
+              <div class="flex items-center justify-end gap-1.5">
+                <span class="min-w-[65px] px-1.5 py-1 rounded border border-[#cbdbe6] text-[#222]
+                 bg-white text-[0.8rem] font-semibold text-center">117</span>
+                <span class="text-[#718fa2] text-[0.75rem] w-[42px] text-left">/mts</span>
+              </div>
+            </div>
+            
+            <div class="flex items-center justify-between py-1.5 border-b border-[#edf2f6]">
+              <span class="text-[#3f7994] text-[0.8rem] font-bold">SpO2</span>
+              <div class="flex items-center justify-end gap-1.5">
+                <span class="min-w-[65px] px-1.5 py-1 rounded border border-[#cbdbe6] text-[#222]
+                 bg-white text-[0.8rem] font-semibold text-center">99</span>
+                <span class="text-[#718fa2] text-[0.75rem] w-[42px] text-left">%</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between py-1.5 border-b border-[#edf2f6]">
+              <span class="text-[#3f7994] text-[0.8rem] font-bold">Temperature</span>
+              <div class="flex items-center justify-end gap-1.5">
+                <span class="min-w-[65px] px-1.5 py-1 rounded border border-[#cbdbe6] text-[#a0b5c3] 
+                bg-[#f5f7fa] text-[0.8rem] font-semibold text-center">-</span>
+                <span class="text-[#718fa2] text-[0.75rem] w-[42px] text-left">F</span>
+              </div>
+            </div>
+            
+            <div class="flex items-center justify-between py-1.5 border-b border-[#edf2f6] sm:border-b-0 sm:pb-1">
+              <span class="text-[#3f7994] text-[0.8rem] font-bold">Weight</span>
+              <div class="flex items-center justify-end gap-1.5">
+                <span class="min-w-[65px] px-1.5 py-1 rounded border border-[#cbdbe6] text-[#a0b5c3]
+                 bg-[#f5f7fa] text-[0.8rem] font-semibold text-center">-</span>
+                <span class="text-[#718fa2] text-[0.75rem] w-[42px] text-left">-</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between py-1.5 sm:border-b-0 sm:pb-1">
+              <span class="text-[#3f7994] text-[0.8rem] font-bold">Height</span>
+              <div class="flex items-center justify-end gap-1.5">
+                <span class="min-w-[65px] px-1.5 py-1 rounded border border-[#cbdbe6] text-[#a0b5c3]
+                 bg-[#f5f7fa] text-[0.8rem] font-semibold text-center">-</span>
+                <span class="text-[#718fa2] text-[0.75rem] w-[42px] text-left">cm</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+      
+      <section class="bg-white border border-[#c8d7e3] rounded overflow-hidden">
+        <div class="inline-flex items-center min-h-[28px] px-3.5 bg-[#3f7994]
+         text-white text-[0.8rem] font-bold 
+        tracking-wider 
+        uppercase rounded-br-xl">
+          General Examination
+        </div>
+        <div class="p-3 flex flex-col gap-2">
+          <div class="flex flex-col gap-0.5">
+            <label class="text-[#7091a5] text-[0.74rem] font-bold">Body Habits</label>
+            <select class="w-full border border-[#cbdbe6] rounded px-2 py-1 text-[0.84rem]
+             text-[#222]
+             bg-white focus:outline-none">
+              <option *ngFor="let habit of habits">{{ habit }}</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <label class="text-[#7091a5] text-[0.74rem] font-bold">SpO2</label>
+            <div class="flex">
+              <input type="text" value="99" class="w-full border border-[#cbdbe6] rounded-l px-2 
+              py-1 text-[0.84rem] text-[#222] bg-white focus:outline-none flex-1" />
+              <span class="inline-flex items-center justify-center px-2 border border-l-0 
+              border-[#cbdbe6] rounded-r bg-[#f0f4f8] text-[#617d90] text-[0.78rem] 
+              font-semibold">%</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <label class="text-[#7091a5] text-[0.74rem] font-bold">Psychological Assmnt</label>
+            <select class="w-full border border-[#cbdbe6] rounded px-2 py-1 text-[0.84rem] text-[#222]
+             bg-white focus:outline-none">
+              <option *ngFor="let option of psychologicalOptions">{{ option }}</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white border border-[#c8d7e3] rounded overflow-hidden flex flex-col">
+        <div class="inline-flex items-center min-h-[28px] w-fit px-3.5 bg-[#3f7994] text-white text-[0.8rem] 
+        font-bold tracking-wider uppercase rounded-br-xl">
+          Doctor Notes
+        </div>
+        <div class="p-2.5 flex-1 h-full min-h-[110px]">
+          <textarea class="w-full h-full border border-[#cbdbe6] rounded p-2 text-[0.84rem] text-[#222]
+           bg-white resize-none focus:outline-none focus:border-[#3f7994]"
+            placeholder="Enter clinical chart tracking notes..."></textarea>
+        </div>
+      </section>
+
+      <section class="bg-white border border-[#c8d7e3] rounded overflow-hidden">
+        <div class="inline-flex items-center min-h-[28px] px-3.5 bg-[#3f7994] text-white text-[0.8rem] 
+        font-bold tracking-wider uppercase rounded-br-xl">
+          Follow Up
+        </div>
+        <div class="p-3 flex flex-col gap-1.5">
+          <div class="flex flex-col gap-0.5">
+            <label class="text-[#7091a5] text-[0.74rem] font-bold">Follow up date</label>
+            <input type="date" value="2023-04-22" class="w-full border border-[#cbdbe6] rounded
+             px-2 py-1 text-[0.8rem] text-[#222] bg-white focus:outline-none" />
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <label class="text-[#7091a5] text-[0.74rem] font-bold">Time</label>
+            <input type="time" value="10:00" class="w-full border border-[#cbdbe6] rounded px-2 py-1 text-[0.8rem] 
+            text-[#222] bg-white focus:outline-none" />
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <label class="text-[#7091a5] text-[0.74rem] font-bold">Instructions / Notes</label>
+            <textarea class="w-full border border-[#cbdbe6] rounded px-2 py-1 text-[0.84rem] text-[#222]
+             bg-white h-[48px] resize-none focus:outline-none">Patients are Advised to follow up will all the previous reports.</textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white border border-[#c8d7e3] rounded overflow-hidden">
+        <div class="inline-flex items-center min-h-[28px] px-3.5 bg-[#3f7994]
+         text-white text-[0.8rem] font-bold tracking-wider uppercase rounded-br-xl">
+          Documents
+        </div>
+        <div class="p-2.5 flex flex-col gap-2">
+          <input type="file" #fileInput (change)="onFileSelected($event)" multiple class="hidden" />
+          <button type="button" (click)="fileInput.click()" class="w-full py-1.5 border border-[#3f7994] rounded bg-white
+           text-[#3f7994] font-bold text-[0.8rem] hover:bg-[#f0f6f9] transition-colors cursor-pointer 
+           flex items-center justify-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="inline-block">
+              <path d="M12 16V4M12 16L8 12M12 16L16 12" stroke="#3f7994" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 20H18C19.1046 20 20 19.1046 20 18V14C20 12.8954 19.1046 12 18 12H17V18H7V12H6C4.89543
+               12 4 12.8954 4 14V18C4 19.1046 4.89543 20 6 20Z" stroke="#3f7994" stroke-width="2" stroke-linecap="round" 
+               stroke-linejoin="round"/>
+            </svg>
+            Upload Document
+          </button>
+
+          <div class="mt-0.5">
+            <div *ngIf="uploadedFiles.length === 0" class="border border-dashed border-[#abc2d4] rounded
+             bg-[#fafbfc] flex flex-col items-center justify-center gap-1 padding py-3 px-1 text-center">
+              <span aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="8" y="8" width="24" height="28" rx="3" fill="#E5EAF2" stroke="#3f7994" stroke-width="1.5"/>
+                  <rect x="12" y="14" width="16" height="2.5" rx="1.25" fill="#B0B8C9"/>
+                  <rect x="12" y="19" width="16" height="2.5" rx="1.25" fill="#B0B8C9"/>
+                  <rect x="12" y="24" width="10" height="2.5" rx="1.25" fill="#B0B8C9"/>
+                </svg>
+              </span>
+              <span class="text-[#617d90] text-[0.76rem] font-semibold">No documents uploaded</span>
+            </div>
+
+            <div *ngIf="uploadedFiles.length > 0" class="border border-[#cbdbe6] rounded max-h-[95px] overflow-y-auto flex flex-col">
+              <div *ngFor="let file of uploadedFiles; let i = index" class="flex items-center justify-between 
+              px-2 py-1 border-b border-[#edf2f6] bg-white last:border-b-0">
+                <div class="overflow-hidden text-ellipsis whitespace-nowrap text-[0.76rem] text-[#333] 
+                max-w-[130px]" [title]="file.name">{{ file.name }}</div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[#888] text-[0.72rem]">{{ file.size }}</span>
+                  <button type="button" (click)="removeFile(i)" class="border-0 bg-transparent text-[#3f7994] 
+                  text-eed-[1rem] cursor-pointer px-0.5">×</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <section class="bg-white border border-[#c8d7e3] rounded overflow-hidden">
+      <div class="inline-flex items-center min-h-[28px] px-3.5 bg-[#3f7994] text-white text-[0.8rem]
+       font-bold tracking-wider uppercase rounded-br-xl">
+        Medicines
+      </div>
+
+      <div class="overflow-x-auto w-full">
+        <table class="w-full border-collapse bg-white">
+          <thead>
+            <tr class="bg-[#eff5fb] text-[#2c5266] text-left font-bold">
+              <th class="p-2 border border-[#d5e1ec] text-[0.82rem] w-[60px] text-center">#</th>
+              <th class="p-2 border border-[#d5e1ec] text-[0.82rem]">Medicine Name</th>
+              <th class="p-2 border border-[#d5e1ec] text-[0.82rem]">Dosage</th>
+              <th class="p-2 border border-[#d5e1ec] text-[0.82rem]">Frequency</th>
+              <th class="p-2 border border-[#d5e1ec] text-[0.82rem]">Duration</th>
+              <th class="p-2 border border-[#d5e1ec] text-[0.82rem]">Instructions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let med of prescription" class="text-[#335363] text-left">
+              <td class="p-2 border border-[#d5e1ec] text-[0.82rem] text-center text-[#666] font-semibold">{{ med.id }}</td>
+              <td class="p-2 border border-[#d5e1ec] text-[0.82rem] text-[#3f7994] font-bold">{{ med.name }}</td>
+              <td class="p-2 border border-[#d5e1ec] text-[0.82rem]">{{ med.dosage }}</td>
+              <td class="p-2 border border-[#d5e1ec] text-[0.82rem]">{{ med.frequency }}</td>
+              <td class="p-2 border border-[#d5e1ec] text-[0.82rem]">{{ med.duration }}</td>
+              <td class="p-2 border border-[#d5e1ec] text-[0.82rem]">{{ med.instructions }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="mt-1 print:hidden">
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between 
+    gap-2.5 p-3.5 bg-white border
+     border-[#cbdbe6] rounded">
+      <button type="button" (click)="onClearForm()" class="bg-white text-[#3f7994]
+       border border-[#3f7994] 
+      rounded px-3.5 py-1.5 text-[0.84rem] font-bold hover:bg-[#fdf3f3]
+       transition-colors cursor-pointer text-center">
+        Clear Form
+      </button>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5">
+        <button type="button" (click)="onSaveDraft()" class="bg-white text-[#3f7994] border
+         border-[#3f7994] rounded px-3.5 py-1.5 text-[0.84rem] font-bold hover:bg-[#f4f8fa] transition-colors 
+         cursor-pointer text-center">
+          Save Draft
+        </button>
+        <button type="button" (click)="onPrint()" class="bg-white text-[#3f7994] border border-[#3f7994] 
+        rounded px-3.5 py-1.5 text-[0.84rem] font-bold hover:bg-[#f4f8fa] transition-colors cursor-pointer text-center">
+          Print
+        </button>
+        <button type="button" (click)="onSaveAndClose()" class="bg-[#3f7994] text-white rounded px-3.5 py-1.5 
+        text-[0.84rem] font-bold hover:bg-[#34657d] transition-colors cursor-pointer text-center">
+          Save and Close
+        </button>
+        <button type="button" (click)="onSaveAndPrint()" class="bg-[#3f7994] text-white rounded px-3.5 py-1.5 text-[0.84rem] 
+        font-bold hover:bg-[#3f7994] transition-colors cursor-pointer text-center">
+          Save and print
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

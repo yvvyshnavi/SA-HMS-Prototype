@@ -1,0 +1,54 @@
+/* Tailwind is loaded via CDN in index.html */
+:host {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* Smooth table row hover */
+tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+/* Compact scrollbar */
+::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+/* Tab underline transition */
+button {
+  transition: all 0.15s ease;
+}
+
+/* Sparkline animation */
+svg polyline {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: drawLine 1.2s ease forwards;
+}
+@keyframes drawLine {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Mobile: prevent horizontal overflow on all sections */
+@media (max-width: 640px) {
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    font-size: 10px;
+  }
+}
+
+/* Tablet: tighten grid gaps */
+@media (max-width: 1024px) {
+  .xl\:grid-cols-4 {
+    grid-template-columns: 1fr;
+  }
+}
