@@ -83,6 +83,10 @@ export class SidebarComponent implements OnInit, OnDestroy {
         {
           label: 'Discharge Summary',
           route: '/patients/discharge'
+        },
+        {
+          label: 'Cash Denomination',
+          route: '/patients/denomination'
         }
       ]
     },
@@ -98,6 +102,10 @@ export class SidebarComponent implements OnInit, OnDestroy {
         {
           label: 'All Appointments',
           route: '/appointments/list'
+        },
+        {
+          label: 'Visit and Wait',
+          route: '/appointments/wait-and-visit'
         },
         {
           label: 'Book Appointment',

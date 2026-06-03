@@ -1,0 +1,328 @@
+<!-- Page Content -->
+<div class="container mx-auto bg-white p-4 sm:p-6 md:p-8 rounded-xl shadow-[0_4px_10px_rgba(0,0,0,0.05)]" style="max-width:1400px;">
+  <!-- Page Title -->
+  <div class="page-header flex flex-col sm:flex-row justify-between sm:items-center gap-3 font-semibold" style="font-size:22px;color:#1a4f6d;margin-bottom:20px;padding-bottom:15px;border-bottom:1px solid #e5e7eb;">
+    <span>Appointments</span>
+    <button class="rounded-xl bg-[#0D9488] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#0d94881a] transition hover:bg-[#0F766E] border-none cursor-pointer self-start sm:self-auto">
+      Live Queue Overview
+    </button>
+  </div>
+
+  <!-- Top Stats Row -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-4">
+    <div class="bg-white rounded-xl p-3 sm:p-4 flex justify-between items-start shadow-[0_1px_4px_rgba(0,0,0,0.07)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.12)] transition-shadow duration-200 min-w-0 gap-2 sm:gap-3" *ngFor="let card of statCards">
+      <div class="flex-1 min-w-0">
+        <div class="text-[0.7rem] sm:text-[0.78rem] text-[#6B7280] font-medium mb-1">{{ card.label }}</div>
+        <div class="text-xl sm:text-3xl font-bold text-[#111827] leading-none mb-1.5">{{ card.value }}</div>
+        <div class="text-[0.62rem] sm:text-[0.72rem] flex items-center gap-0.5 font-medium whitespace-nowrap"
+             [class.text-[#16A34A]]="card.changeType === 'up' || card.changeType === 'down-green'"
+             [class.text-[#DC2626]]="card.changeType === 'down'">
+          <span class="text-[0.75rem] sm:text-[0.85rem]">{{ (card.changeType === 'up') ? '↑' : '↓' }}</span>
+          {{ card.change }}
+        </div>
+      </div>
+      <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" [style.background]="card.iconBg">
+        <i [attr.data-lucide]="card.icon" [style.color]="card.iconColor" class="w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Metrics Row -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+    <div class="bg-white rounded-xl p-3 sm:p-4 flex justify-between items-start shadow-[0_1px_4px_rgba(0,0,0,0.07)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.12)] transition-shadow duration-200 min-w-0 gap-2 sm:gap-3" *ngFor="let card of metricCards">
+      <div class="flex-1 min-w-0">
+        <div class="text-[0.7rem] sm:text-[0.78rem] text-[#6B7280] font-medium mb-1">{{ card.label }}</div>
+        <div class="text-xl sm:text-3xl font-bold text-[#111827] leading-none mb-1.5">{{ card.value }}</div>
+        <div class="text-[0.62rem] sm:text-[0.72rem] flex items-center gap-0.5 font-medium whitespace-nowrap"
+             [class.text-[#16A34A]]="card.changeType === 'up' || card.changeType === 'down-green'"
+             [class.text-[#DC2626]]="card.changeType === 'down'">
+          <span class="text-[0.75rem] sm:text-[0.85rem]">{{ (card.changeType === 'up') ? '↑' : '↓' }}</span>
+          {{ card.change }}
+        </div>
+      </div>
+      <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" [style.background]="card.iconBg">
+        <i [attr.data-lucide]="card.icon" [style.color]="card.iconColor" class="w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Layout: Appointments + Sidebar -->
+  <div class="flex flex-col lg:flex-row gap-6 items-start">
+    <!-- Left: Appointments List -->
+    <div class="flex-1 min-w-0 w-full">
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mb-4">
+        <button class="bg-[#0D9488] text-white rounded-xl p-[10px] px-5 text-[0.85rem] font-semibold cursor-pointer flex items-center justify-center gap-2 hover:bg-[#0F766E] transition-colors duration-200 whitespace-nowrap">
+          <i data-lucide="calendar" class="w-[18px] h-[18px]"></i>
+          Today's Appointments
+        </button>
+        <div class="flex-1 min-w-[200px] relative flex items-center">
+          <i data-lucide="search" class="absolute left-3 text-[#9CA3AF] w-[18px] h-[18px]"></i>
+          <input
+            class="w-full p-[9px] px-3.5 pl-[38px] border border-[#E5E7EB] rounded-xl text-[0.82rem] text-[#374151] bg-white outline-none focus:border-[#0D9488] focus:shadow-[0_0_0_3px_rgba(13,148,136,0.12)] transition-all duration-200 placeholder:text-[#9CA3AF]"
+            type="text"
+            [(ngModel)]="searchQuery"
+            (ngModelChange)="onSearch()"
+            placeholder="Search appointments by patients name, MRN or phone."
+          />
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex gap-0 border-b-2 border-[#E5E7EB] mb-5">
+        <button
+          class="bg-none border-none p-2.5 px-5 text-[0.85rem] font-medium text-[#6B7280] cursor-pointer relative border-b-2 border-transparent mb-[-2px] transition-colors duration-200"
+          [class.text-[#0D9488]]="activeTab === 'waiting'"
+          [class.border-b-[#0D9488]]="activeTab === 'waiting'"
+          [class.font-bold]="activeTab === 'waiting'"
+          (click)="switchTab('waiting')"
+        >
+          Waiting({{ waitingCount }})
+        </button>
+        <button
+          class="bg-none border-none p-2.5 px-5 text-[0.85rem] font-medium text-[#6B7280] cursor-pointer relative border-b-2 border-transparent mb-[-2px] transition-colors duration-200"
+          [class.text-[#0D9488]]="activeTab === 'visited'"
+          [class.border-b-[#0D9488]]="activeTab === 'visited'"
+          [class.font-bold]="activeTab === 'visited'"
+          (click)="switchTab('visited')"
+        >
+          Visited({{ visitedCount }})
+        </button>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 mb-6" *ngIf="pagedAppointments.length > 0; else noData">
+        <div class="bg-white rounded-xl p-4 shadow-[0_1px_4px_rgba(0,0,0,0.08)] border border-[#F3F4F6] transition-all duration-200 hover:shadow-[0_6px_20px_rgba(0,0,0,0.12)] hover:-translate-y-0.5 flex flex-col justify-between h-full" *ngFor="let appt of pagedAppointments">
+          <!-- Time and Status Header -->
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-[0.78rem] font-bold text-[#374151]">{{ appt.time }}</span>
+            <span class="text-[0.68rem] font-semibold px-2.5 py-0.5 rounded-full inline-block"
+                  [class.bg-[#D1FAE5]]="appt.status === 'Visited'" [class.text-[#065F46]]="appt.status === 'Visited'"
+                  [class.bg-[#FEF3C7]]="appt.status === 'Waiting'" [class.text-[#92400E]]="appt.status === 'Waiting'"
+                  [class.bg-[#FEE2E2]]="appt.status === 'UnVisited'" [class.text-[#991B1B]]="appt.status === 'UnVisited'">
+              {{ appt.status }}
+            </span>
+          </div>
+
+          <!-- Card Content (Avatar + Details) -->
+          <div class="flex justify-between items-start gap-4">
+            <div class="flex gap-4 flex-1 min-w-0 items-start">
+              <!-- Left Column: Avatar & Demographics below it -->
+              <div class="flex flex-col items-start flex-shrink-0 gap-1.5 w-[80px]">
+                <img [src]="appt.patient.avatarUrl" [alt]="appt.patient.name" class="w-[72px] h-[72px] rounded-xl object-cover bg-[#E5E7EB] border border-[#E5E7EB]" (error)="onImgError($event, appt.patient.name)" />
+                <div class="text-[#6B7280] text-[0.68rem] font-medium truncate w-full" [title]="'MRN: ' + appt.patient.mrn">
+                  ID: {{ appt.patient.mrn }}
+                </div>
+                <div class="text-[#6B7280] text-[0.68rem] truncate w-full" [title]="appt.patient.age + 'Y · ' + appt.patient.gender">
+                  {{ appt.patient.age }}Y · {{ appt.patient.gender }}
+                </div>
+              </div>
+              
+              <!-- Right Column: Name & Clinical/Dr Details -->
+              <div class="flex-1 min-w-0 flex flex-col gap-1 text-[0.8rem] pt-0.5">
+                <div class="text-[1.05rem] font-bold text-[#111827] truncate mb-0.5" [title]="appt.patient.name">{{ appt.patient.name }}</div>
+                <div class="flex flex-col gap-1 mt-0.5">
+                  <span class="text-[#6B7280] flex items-center gap-1.5">
+                    <i data-lucide="heart" class="w-[14px] h-[14px] text-[#9CA3AF]"></i>
+                    <span class="truncate">{{ appt.department }}</span>
+                  </span>
+                  <span class="text-[#6B7280] flex items-center gap-1.5">
+                    <i data-lucide="user" class="w-[14px] h-[14px] text-[#9CA3AF]"></i>
+                    <span class="truncate">{{ appt.doctor }}</span>
+                  </span>
+                  <span class="text-[#6B7280] flex items-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-[14px] h-[14px] text-[#9CA3AF]"></i>
+                    <span class="truncate">{{ getDoctorLocation(appt.doctor) }}</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons Row -->
+          <div class="flex gap-2 mt-4 pt-3 border-t border-[#F3F4F6]">
+            <!-- Check In Button (Filled Teal/Green) -->
+            <button class="flex-1 text-white rounded-lg py-2 text-[0.7rem] sm:text-xs font-semibold cursor-pointer transition-colors duration-200 text-center border-none shadow-sm"
+                    [class.bg-[#0D9488]]="appt.status !== 'Visited'" [class.hover:bg-[#0F766E]]="appt.status !== 'Visited'"
+                    [class.bg-[#16A34A]]="appt.status === 'Visited'" [class.hover:bg-[#15803D]]="appt.status === 'Visited'"
+                    (click)="onCheckIn(appt)">
+              {{ appt.status === 'Visited' ? 'Checked In' : 'Check In' }}
+            </button>
+            
+            <!-- Reschedule Button (White with border) -->
+            <div class="flex-1 relative">
+              <button class="w-full bg-white text-[#374151] border border-[#D1D5DB] hover:bg-[#F9FAFB] rounded-lg py-2 text-[0.7rem] sm:text-xs font-semibold cursor-pointer transition-all duration-200 text-center" (click)="onReschedule(appt)">
+                Reschedule
+              </button>
+              <!-- Reschedule Dropdown -->
+              <div class="absolute bottom-[calc(100%+6px)] right-0 bg-white border border-[#E5E7EB] rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.15)] p-2.5 z-20 min-w-[150px]" *ngIf="openRescheduleId === appt.id">
+                <div class="text-[0.75rem] font-semibold mb-2 text-[#374151]">Select Time</div>
+                <input type="time" class="w-full p-1.5 border border-[#D1D5DB] rounded-md mb-2 font-inherit text-[0.75rem]" [(ngModel)]="newTime" />
+                <button class="w-full bg-[#0D9488] text-white border-none p-1.5 rounded-md text-[0.75rem] cursor-pointer" (click)="confirmReschedule(appt)">Confirm</button>
+              </div>
+            </div>
+
+            <!-- More Button (White with border) -->
+            <div class="flex-1 relative">
+              <button class="w-full bg-white text-[#374151] border border-[#D1D5DB] hover:bg-[#F9FAFB] rounded-lg py-2 text-[0.7rem] sm:text-xs font-semibold cursor-pointer flex items-center justify-center gap-1 transition-all duration-200 text-center" (click)="onMore(appt)">
+                More <i data-lucide="more-vertical" class="w-3.5 h-3.5"></i>
+              </button>
+              <!-- More Dropdown -->
+              <div class="absolute bottom-[calc(100%+6px)] right-0 bg-white border border-[#E5E7EB] rounded-lg shadow-[0_4px_12px_rgba(0,0,0,0.15)] p-2 z-20 min-w-[140px]" *ngIf="openMoreId === appt.id">
+                <div class="p-2 px-3 text-[0.75rem] cursor-pointer rounded-md flex items-center gap-1.5 font-medium hover:bg-[#F3F4F6] text-[#DC2626]" (click)="onAction('Cancel', appt)">
+                  <i data-lucide="x-circle" class="w-3.5 h-3.5"></i> Cancel
+                </div>
+                <div class="p-2 px-3 text-[0.75rem] cursor-pointer rounded-md flex items-center gap-1.5 font-medium hover:bg-[#F3F4F6] text-[#374151]" (click)="onAction('Update', appt)">
+                  <i data-lucide="edit-2" class="w-3.5 h-3.5"></i> Update
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ng-template #noData>
+        <div class="flex flex-col items-center justify-center py-[60px] px-5 text-[#9CA3AF]">
+          <i data-lucide="inbox" class="w-12 h-12 mb-3 text-[#9CA3AF]"></i>
+          <p class="text-[0.9rem]">No appointments found.</p>
+        </div>
+      </ng-template>
+
+      <!-- Pagination -->
+      <div class="flex justify-center gap-2 mt-2 flex-wrap" *ngIf="totalPages > 1">
+        <button
+          class="w-[34px] h-[34px] rounded-lg border border-[#E5E7EB] text-[#374151] text-[0.82rem] font-medium cursor-pointer transition-all duration-200"
+          [class.bg-[#0D9488]]="p === currentPage" [class.text-white]="p === currentPage" [class.border-[#0D9488]]="p === currentPage"
+          [class.hover:bg-[#F3F4F6]]="p !== currentPage"
+          *ngFor="let p of pages"
+          (click)="goToPage(p)"
+        >{{ p }}</button>
+      </div>
+    </div>
+
+    <!-- Right: Sidebar -->
+    <aside class="w-full lg:w-[300px] flex-shrink-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-4 md:gap-5 lg:gap-4">
+      <!-- Doctor Schedule -->
+      <div class="bg-white rounded-xl p-[18px] shadow-[0_1px_4px_rgba(0,0,0,0.07)] flex flex-col h-full w-full">
+        <div class="flex justify-between items-center mb-3.5">
+          <span class="text-[0.95rem] font-bold text-[#111827]">Doctor Schedule</span>
+          <a class="text-[0.75rem] text-[#0D9488] font-medium hover:underline" href="#">View All</a>
+        </div>
+        <div class="flex flex-col gap-3.5">
+          <div class="flex items-start gap-2.5" *ngFor="let doc of doctors">
+            <img [src]="doc.avatarUrl" [alt]="doc.name" class="w-[38px] h-[38px] rounded-full object-cover flex-shrink-0 bg-[#E5E7EB]" (error)="onDocImgError($event, doc.name)" />
+            <div class="flex-1 min-w-0">
+              <div class="text-[0.78rem] font-semibold text-[#111827] whitespace-nowrap overflow-hidden text-ellipsis">{{ doc.name }}</div>
+              <div class="text-[0.68rem] text-[#6B7280] mb-0.5">{{ doc.specialty }}</div>
+              <div class="flex items-center gap-1.5 mb-1">
+                <div class="flex-1 h-[5px] bg-[#E5E7EB] rounded-full overflow-hidden">
+                  <div class="h-full bg-[#0D9488] rounded-full transition-all duration-400" [style.width.%]="(doc.scheduled / doc.total) * 100"></div>
+                </div>
+                <span class="text-[0.65rem] text-[#6B7280] whitespace-nowrap">{{ doc.scheduled }}/{{ doc.total }}</span>
+              </div>
+              <div class="text-[0.65rem] text-[#6B7280] whitespace-nowrap">{{ doc.startTime }} - {{ doc.endTime }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="bg-white rounded-xl p-[18px] shadow-[0_1px_4px_rgba(0,0,0,0.07)] flex flex-col h-full w-full">
+        <div class="text-[0.95rem] font-bold text-white bg-[#0D9488] p-2.5 px-3.5 rounded-lg mb-3.5">Quick Actions</div>
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center gap-3 p-2.5 px-3 rounded-xl cursor-pointer hover:brightness-95 transition-all duration-200" *ngFor="let action of quickActions" [style.background]="action.bgColor" (click)="onActionClick(action)">
+            <div class="w-[34px] h-[34px] rounded-lg flex items-center justify-center flex-shrink-0 bg-white shadow-sm">
+              <i [attr.data-lucide]="action.icon" [style.color]="action.iconColor" class="w-5 h-5 flex items-center justify-center"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-[0.78rem] font-semibold mb-0.5" [style.color]="action.iconColor">{{ action.label }}</div>
+              <div class="text-[0.67rem] text-[#6B7280]">{{ action.description }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Patient Stats Table -->
+      <div class="bg-white rounded-xl p-[18px] shadow-[0_1px_4px_rgba(0,0,0,0.07)] w-full md:col-span-2 lg:col-span-1">
+        <div class="text-[0.95rem] font-bold text-white bg-[#0D9488] p-2.5 px-3.5 rounded-lg mb-3.5">Patient Stats</div>
+        <div class="flex flex-col gap-2 md:flex-row md:justify-between md:flex-wrap lg:flex-col lg:gap-2">
+          <div class="flex justify-between items-center p-2.5 px-3.5 rounded-lg md:flex-1 md:min-w-[120px] md:flex-col md:gap-1 md:p-2.5 lg:flex-row lg:gap-0 lg:p-2.5 lg:px-3.5" *ngFor="let stat of patientStats" [style.background]="stat.bgColor" [style.color]="stat.color">
+            <span class="text-[0.78rem] font-medium">{{ stat.label }}</span>
+            <span class="text-[0.78rem] font-bold">{{ stat.value }}</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Update Appointment Modal -->
+  <div class="fixed inset-0 bg-[#00000080] flex items-center justify-center z-50 p-4" *ngIf="showUpdateModal && editingAppt" style="backdrop-filter: blur(2px);">
+    <div class="bg-white rounded-xl shadow-2xl w-full max-w-md p-6 relative">
+      <div class="flex justify-between items-center pb-3 border-b border-[#E5E7EB] mb-4">
+        <h3 class="text-lg font-bold text-[#1a4f6d] m-0">Update Appointment</h3>
+        <button class="bg-transparent border-none text-[#9CA3AF] hover:text-[#374151] cursor-pointer text-lg p-1 flex items-center justify-center rounded" (click)="closeUpdateModal()">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <!-- Patient & Doctor Info Display Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Patient Column -->
+          <div class="flex items-center gap-3 p-3 bg-[#F9FAFB] rounded-lg border border-[#E5E7EB] min-w-0">
+            <img [src]="editingAppt.patient.avatarUrl" class="w-12 h-12 rounded-full object-cover border border-[#E5E7EB]" (error)="onImgError($event, editingAppt.patient.name)" />
+            <div class="min-w-0 flex-1">
+              <div class="text-[0.65rem] uppercase tracking-wider text-[#6B7280] font-bold">Patient</div>
+              <div class="font-bold text-[#111827] truncate text-sm" [title]="editingAppt.patient.name">{{ editingAppt.patient.name }}</div>
+              <div class="text-[0.7rem] text-[#6B7280] truncate">ID: {{ editingAppt.patient.mrn }}</div>
+            </div>
+          </div>
+
+          <!-- Doctor Column -->
+          <div class="flex items-center gap-3 p-3 bg-[#F0FDF4] rounded-lg border border-[#DCFCE7] min-w-0">
+            <img [src]="getDoctorAvatar(editDoctor)" class="w-12 h-12 rounded-full object-cover border border-[#DCFCE7]" (error)="onDocImgError($event, editDoctor)" />
+            <div class="min-w-0 flex-1">
+              <div class="text-[0.65rem] uppercase tracking-wider text-[#16A34A] font-bold">Assigned Doctor</div>
+              <div class="font-bold text-[#111827] truncate text-sm" [title]="editDoctor">{{ editDoctor }}</div>
+              <div class="text-[0.7rem] text-[#6B7280] truncate">{{ getDoctorLocation(editDoctor) }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Department -->
+        <div class="flex flex-col gap-1.5">
+          <label class="text-xs font-bold text-[#1a4f6d]">Department / Specialty</label>
+          <select class="p-2.5 border border-[#D1D5DB] rounded-lg text-sm bg-white outline-none focus:border-[#0D9488]" [(ngModel)]="editDept">
+            <option value="Cardiology">Cardiology</option>
+            <option value="Neurology">Neurology</option>
+            <option value="Orthopedics">Orthopedics</option>
+            <option value="General Medicine">General Medicine</option>
+            <option value="General Surgery">General Surgery</option>
+          </select>
+        </div>
+
+        <!-- Doctor -->
+        <div class="flex flex-col gap-1.5">
+          <label class="text-xs font-bold text-[#1a4f6d]">Doctor</label>
+          <select class="p-2.5 border border-[#D1D5DB] rounded-lg text-sm bg-white outline-none focus:border-[#0D9488]" [(ngModel)]="editDoctor" (ngModelChange)="onDoctorChange($event)">
+            <option value="Dr. Priya Sharma">Dr. Priya Sharma</option>
+            <option value="Dr. Arun Mehta">Dr. Arun Mehta</option>
+            <option value="Dr. Vikram Singh">Dr. Vikram Singh</option>
+            <option value="Dr. Ryan Patel">Dr. Ryan Patel</option>
+            <option value="Dr. Meera Singh">Dr. Meera Singh</option>
+            <option value="Dr. Hassan Ali">Dr. Hassan Ali</option>
+          </select>
+        </div>
+
+        <!-- Time -->
+        <div class="flex flex-col gap-1.5">
+          <label class="text-xs font-bold text-[#1a4f6d]">Appointment Time</label>
+          <input type="text" class="p-2.5 border border-[#D1D5DB] rounded-lg text-sm outline-none focus:border-[#0D9488] bg-white text-[#374151]" [(ngModel)]="editTime" placeholder="e.g. 09:00 AM" />
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-3 mt-6 pt-3 border-t border-[#E5E7EB]">
+        <button class="px-4 py-2 border border-[#D1D5DB] bg-white text-[#374151] rounded-lg text-sm font-semibold cursor-pointer hover:bg-[#F9FAFB]" (click)="closeUpdateModal()">Cancel</button>
+        <button class="px-4 py-2 bg-[#0D9488] text-white border-none rounded-lg text-sm font-bold cursor-pointer hover:bg-[#0F766E]" (click)="saveUpdateModal()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+</div>

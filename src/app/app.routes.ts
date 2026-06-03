@@ -7,10 +7,12 @@ import { PatientList } from './modules/patients/pages/patient-list/patient-list'
 import { IpdPatientsComponent } from './modules/patients/pages/ipd-patients/ipd-patients';
 import { AllPatientsComponent } from './modules/patients/pages/all-patients/all-patients';
 import { DischargeSummaryComponent } from './modules/patients/pages/discharge-summary/discharge-summary';
+import { DenominationComponent } from './modules/patients/pages/denomination/denomination.component';
 import { LabDashboardComponent } from './modules/laboratory/pages/lab dashboard/lab dasboard';
 import { LabOrdersComponent } from './modules/laboratory/pages/lab orders/lab orders';
 import { SampleTrackingComponent } from './modules/laboratory/pages/sample tracking/sample tracking';
 import { AllAppointmentsComponent } from './modules/appointments/pages/all appointments/all appointments';
+import { AppointmentsDashboardComponent } from './modules/appointments/pages/dashboard visiting and waiting/dashboard';
 import { DoctorScheduleComponent } from './modules/appointments/pages/doctor schedule/doctor schedule';
 import { TodayScheduleComponent } from './modules/appointments/pages/todays schedule/todays schedule';
 import { BookAppointmentsComponent } from './modules/appointments/pages/book appointments/book appointments';
@@ -90,6 +92,10 @@ export const routes: Routes = [
             path: 'discharge',
             component: DischargeSummaryComponent,
           },
+          {
+            path: 'denomination',
+            component: DenominationComponent,
+          },
         ],
       },
 
@@ -101,6 +107,10 @@ export const routes: Routes = [
           {
             path: 'list',
             component: AllAppointmentsComponent,
+          },
+          {
+            path: 'wait-and-visit',
+            component: AppointmentsDashboardComponent,
           },
           {
             path: 'book',

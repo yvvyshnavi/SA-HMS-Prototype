@@ -1,0 +1,708 @@
+<!-- Toast Notification -->
+<div *ngIf="toastMessage" class="fixed top-4 right-4 z-50 flex items-center p-4 rounded-lg shadow-lg transition-all duration-300 bg-white border-l-4"
+     [ngClass]="{
+       'border-green-500 text-green-800 shadow-green-100': toastType === 'success',
+       'border-blue-500 text-blue-800 shadow-blue-100': toastType === 'info',
+       'border-red-500 text-red-800 shadow-red-100': toastType === 'error'
+     }">
+  <div class="mr-3">
+    <i class="fas" [ngClass]="{
+      'fa-check-circle text-green-500': toastType === 'success',
+      'fa-info-circle text-blue-500': toastType === 'info',
+      'fa-exclamation-circle text-red-500': toastType === 'error'
+    }"></i>
+  </div>
+  <div class="text-sm font-medium">{{ toastMessage }}</div>
+</div>
+
+<div class="min-h-screen bg-[#f8fafc] p-6 text-slate-800">
+  <!-- Top Navigation Header -->
+  <div class="mb-8 flex items-center justify-between">
+    <div>
+      <h1 class="text-3xl font-bold tracking-tight text-[#1e3a5f]">Cash Denomination</h1>
+      <p class="text-sm text-slate-500 mt-1">Manage, verify, and complete daily cash handover and reconciliation details.</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <span *ngIf="isSubmitted" class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
+        Handover Completed
+      </span>
+      <span *ngIf="!isSubmitted" class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2 py-1 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/20">
+        <span class="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+        Draft / Editing Mode
+      </span>
+    </div>
+  </div>
+
+  <fieldset [disabled]="isSubmitted" class="space-y-8">
+    <!-- SECTION 1: Hospital Information -->
+    <div class="relative rounded-xl border border-slate-200 bg-white p-6 shadow-sm mt-4">
+      <div class="absolute -top-3.5 left-6 rounded-md bg-[#3f7994] px-4 py-1 text-xs font-semibold text-white tracking-wide shadow-sm">
+        Hospital Information
+      </div>
+      
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-4 mt-2">
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Hospital Name</label>
+          <div class="relative">
+            <select [(ngModel)]="hospitalName" name="hospitalName" class="block w-full rounded-lg border border-slate-300 bg-white py-2 pl-3 pr-8 text-sm focus:border-[#3f7994] focus:outline-none focus:ring-1 focus:ring-[#3f7994] shadow-sm appearance-none">
+              <option *ngFor="let opt of hospitals" [value]="opt">{{ opt }}</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-400">
+              <i class="fas fa-chevron-down text-xs"></i>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Branch</label>
+          <div class="relative">
+            <select [(ngModel)]="branch" name="branch" class="block w-full rounded-lg border border-slate-300 bg-white py-2 pl-3 pr-8 text-sm focus:border-[#3f7994] focus:outline-none focus:ring-1 focus:ring-[#3f7994] shadow-sm appearance-none">
+              <option *ngFor="let opt of branches" [value]="opt">{{ opt }}</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-400">
+              <i class="fas fa-chevron-down text-xs"></i>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Handover ID</label>
+          <div class="relative">
+            <select [(ngModel)]="handoverId" name="handoverId" class="block w-full rounded-lg border border-slate-300 bg-white py-2 pl-3 pr-8 text-sm focus:border-[#3f7994] focus:outline-none focus:ring-1 focus:ring-[#3f7994] shadow-sm appearance-none">
+              <option *ngFor="let opt of handoverIds" [value]="opt">{{ opt }}</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-400">
+              <i class="fas fa-chevron-down text-xs"></i>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Date</label>
+          <input type="date" [(ngModel)]="handoverDate" name="handoverDate" class="block w-full rounded-lg border border-slate-300 bg-white py-2 px-3 text-sm focus:border-[#3f7994] focus:outline-none focus:ring-1 focus:ring-[#3f7994] shadow-sm" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-3 mt-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Reception Number</label>
+          <div class="relative">
+            <select [(ngModel)]="receptionNumber" name="receptionNumber" class="block w-full rounded-lg border border-slate-300 bg-white py-2 pl-3 pr-8 text-sm focus:border-[#3f7994] focus:outline-none focus:ring-1 focus:ring-[#3f7994] shadow-sm appearance-none">
+              <option *ngFor="let opt of receptionNumbers" [value]="opt">{{ opt }}</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-400">
+              <i class="fas fa-chevron-down text-xs"></i>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Time</label>
+          <input type="time" [(ngModel)]="handoverTime" name="handoverTime" class="block w-full rounded-lg border border-slate-300 bg-white py-2 px-3 text-sm focus:border-[#3f7994] focus:outline-none focus:ring-1 focus:ring-[#3f7994] shadow-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Shift Name</label>
+          <div class="relative">
+            <select [(ngModel)]="shiftName" name="shiftName" class="block w-full rounded-lg border border-slate-300 bg-white py-2 pl-3 pr-8 text-sm focus:border-[#3f7994] focus:outline-none focus:ring-1 focus:ring-[#3f7994] shadow-sm appearance-none">
+              <option *ngFor="let opt of shiftNames" [value]="opt">{{ opt }}</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-400">
+              <i class="fas fa-chevron-down text-xs"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: Receptionist details & Financial Handover grid -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <!-- Outgoing Receptionist Details -->
+      <div class="relative rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="absolute -top-3.5 left-5 rounded-md bg-[#3f7994] px-3 py-1 text-xs font-semibold text-white tracking-wide shadow-sm">
+          Outgoing Receptionist Details
+        </div>
+        <div class="space-y-4 mt-2">
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Select Staff Member</label>
+            <div class="relative">
+              <select [(ngModel)]="selectedOutgoingEmpId" (change)="onOutgoingEmployeeChange()" name="selectedOutgoing" class="block w-full rounded-lg border border-slate-300 bg-white py-1.5 pl-3 pr-8 text-xs font-medium text-slate-700 focus:border-[#3f7994] focus:outline-none shadow-sm appearance-none">
+                <option *ngFor="let emp of employees" [value]="emp.id">{{ emp.name }} ({{ emp.id }})</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-400">
+                <i class="fas fa-chevron-down text-xs"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Employee ID</label>
+              <input type="text" [(ngModel)]="outgoingEmployeeId" name="outgoingEmployeeId" readonly class="block w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 px-3 text-xs text-slate-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Name</label>
+              <input type="text" [(ngModel)]="outgoingName" name="outgoingName" readonly class="block w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 px-3 text-xs text-slate-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Mobile Number</label>
+              <input type="text" [(ngModel)]="outgoingMobile" name="outgoingMobile" class="block w-full rounded-lg border border-slate-300 py-1.5 px-3 text-xs focus:ring-1 focus:ring-[#3f7994] outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Email</label>
+              <input type="email" [(ngModel)]="outgoingEmail" name="outgoingEmail" class="block w-full rounded-lg border border-slate-300 py-1.5 px-3 text-xs focus:ring-1 focus:ring-[#3f7994] outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Designation</label>
+              <input type="text" [(ngModel)]="outgoingDesignation" name="outgoingDesignation" readonly class="block w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 px-3 text-xs text-slate-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Shift Start Time</label>
+              <div class="relative">
+                <select [(ngModel)]="outgoingShiftStartTime" name="outgoingShiftStartTime" class="block w-full rounded-lg border border-slate-300 bg-white py-1.5 pl-3 pr-8 text-xs focus:outline-none appearance-none">
+                  <option *ngFor="let t of shiftTimes" [value]="t.split(' - ')[0]">{{ t.split(' - ')[0] }}</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-400">
+                  <i class="fas fa-chevron-down text-xs"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Shift End Time</label>
+            <div class="relative w-1/2">
+              <select [(ngModel)]="outgoingShiftEndTime" name="outgoingShiftEndTime" class="block w-full rounded-lg border border-slate-300 bg-white py-1.5 pl-3 pr-8 text-xs focus:outline-none appearance-none">
+                <option *ngFor="let t of shiftTimes" [value]="t.split(' - ')[1]">{{ t.split(' - ')[1] }}</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-400">
+                <i class="fas fa-chevron-down text-xs"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Incoming Receptionist Details -->
+      <div class="relative rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="absolute -top-3.5 left-5 rounded-md bg-[#3f7994] px-3 py-1 text-xs font-semibold text-white tracking-wide shadow-sm">
+          Incoming Receptionist Details
+        </div>
+        <div class="space-y-4 mt-2">
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Select Staff Member</label>
+            <div class="relative">
+              <select [(ngModel)]="selectedIncomingEmpId" (change)="onIncomingEmployeeChange()" name="selectedIncoming" class="block w-full rounded-lg border border-slate-300 bg-white py-1.5 pl-3 pr-8 text-xs font-medium text-slate-700 focus:border-[#3f7994] focus:outline-none shadow-sm appearance-none">
+                <option *ngFor="let emp of employees" [value]="emp.id">{{ emp.name }} ({{ emp.id }})</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-400">
+                <i class="fas fa-chevron-down text-xs"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Employee ID</label>
+              <input type="text" [(ngModel)]="incomingEmployeeId" name="incomingEmployeeId" readonly class="block w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 px-3 text-xs text-slate-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Name</label>
+              <input type="text" [(ngModel)]="incomingName" name="incomingName" readonly class="block w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 px-3 text-xs text-slate-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Mobile Number</label>
+              <input type="text" [(ngModel)]="incomingMobile" name="incomingMobile" class="block w-full rounded-lg border border-slate-300 py-1.5 px-3 text-xs focus:ring-1 focus:ring-[#3f7994] outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Mail</label>
+              <input type="email" [(ngModel)]="incomingEmail" name="incomingEmail" class="block w-full rounded-lg border border-slate-300 py-1.5 px-3 text-xs focus:ring-1 focus:ring-[#3f7994] outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Designation</label>
+              <input type="text" [(ngModel)]="incomingDesignation" name="incomingDesignation" readonly class="block w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 px-3 text-xs text-slate-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Incoming Shift Time</label>
+              <div class="relative">
+                <select [(ngModel)]="incomingShiftTime" name="incomingShiftTime" class="block w-full rounded-lg border border-slate-300 bg-white py-1.5 pl-3 pr-8 text-xs focus:outline-none appearance-none">
+                  <option *ngFor="let t of shiftTimes" [value]="t">{{ t }}</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-400">
+                  <i class="fas fa-chevron-down text-xs"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Financial Handover (4a. Cash Summary) -->
+      <div class="relative rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="absolute -top-3.5 left-5 rounded-md bg-[#3f7994] px-3 py-1 text-xs font-semibold text-white tracking-wide shadow-sm">
+          4.Financial Handover
+        </div>
+        <div class="mt-2 h-full flex flex-col">
+          <h3 class="text-xs font-bold text-[#1e3a5f] border-b border-slate-100 pb-2 mb-3">4a. Cash Summary</h3>
+          
+          <div class="space-y-2.5 flex-1">
+            <div class="flex items-center justify-between border-b border-slate-50 pb-1">
+              <span class="text-xs font-semibold text-slate-600">Opening Cash</span>
+              <div class="flex items-center gap-1">
+                <span class="text-xs text-slate-400">$</span>
+                <input type="number" [(ngModel)]="openingCash" (input)="calculateFinancials()" class="w-24 text-right text-xs border border-slate-200 rounded px-1.5 py-0.5 focus:border-[#3f7994] focus:outline-none" />
+              </div>
+            </div>
+            
+            <div class="flex items-center justify-between border-b border-slate-50 pb-1">
+              <span class="text-xs font-semibold text-slate-600">Cash Collection</span>
+              <div class="flex items-center gap-1">
+                <span class="text-xs text-slate-400">$</span>
+                <input type="number" [(ngModel)]="cashCollection" (input)="calculateFinancials()" class="w-24 text-right text-xs border border-slate-200 rounded px-1.5 py-0.5 focus:border-[#3f7994] focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between border-b border-slate-50 pb-1">
+              <span class="text-xs font-semibold text-slate-600">Cash Refunded</span>
+              <div class="flex items-center gap-1">
+                <span class="text-xs text-slate-400">$</span>
+                <input type="number" [(ngModel)]="cashRefunded" (input)="calculateFinancials()" class="w-24 text-right text-xs border border-slate-200 rounded px-1.5 py-0.5 focus:border-[#3f7994] focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between border-b border-slate-50 pb-1">
+              <span class="text-xs font-semibold text-slate-600">Cash Deposit</span>
+              <div class="flex items-center gap-1">
+                <span class="text-xs text-slate-400">$</span>
+                <input type="number" [(ngModel)]="cashDeposit" (input)="calculateFinancials()" class="w-24 text-right text-xs border border-slate-200 rounded px-1.5 py-0.5 focus:border-[#3f7994] focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2 pt-1 font-semibold">
+              <span class="text-xs text-slate-700">Closing Cash</span>
+              <span class="text-xs text-[#1e3a5f] bg-slate-50 px-2 py-0.5 rounded border border-slate-200">${{ closingCash | number:'1.2-2' }}</span>
+            </div>
+
+            <div class="flex items-center justify-between pt-2">
+              <span class="text-xs font-bold text-slate-600">Cash Difference Amount</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded"
+                    [ngClass]="{
+                      'bg-red-50 text-red-600 ring-1 ring-red-600/10': cashDifferenceAmount !== 0,
+                      'bg-emerald-50 text-emerald-600 ring-1 ring-emerald-600/10': cashDifferenceAmount === 0
+                    }">
+                ${{ (cashDifferenceAmount < 0 ? -cashDifferenceAmount : cashDifferenceAmount) | number:'1.2-2' }} 
+                <span class="text-[9px] font-medium tracking-tight">
+                  ({{ cashDifferenceAmount === 0 ? 'Balanced' : (cashDifferenceAmount > 0 ? 'Surplus' : 'Shortage') }})
+                </span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: 4b, 4c, and Denomination details -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <!-- 4b. Collection by payment Mode -->
+      <div class="relative rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h3 class="text-xs font-bold text-[#1e3a5f] border-b border-slate-100 pb-2 mb-3">4b.Collection by payment Mode</h3>
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between border-b border-slate-50 pb-1">
+            <span class="text-xs text-slate-600">Cash Collection</span>
+            <input type="number" [(ngModel)]="cashCollectionMode" (input)="calculateFinancials()" class="w-24 text-right text-xs border border-slate-200 rounded px-1.5 py-0.5 focus:outline-none" />
+          </div>
+          <div class="flex items-center justify-between border-b border-slate-50 pb-1">
+            <span class="text-xs text-slate-600">Upi Collection</span>
+            <input type="number" [(ngModel)]="upiCollection" (input)="calculateFinancials()" class="w-24 text-right text-xs border border-slate-200 rounded px-1.5 py-0.5 focus:outline-none" />
+          </div>
+          <div class="flex items-center justify-between border-b border-slate-50 pb-1">
+            <span class="text-xs text-slate-600">Card Collection</span>
+            <input type="number" [(ngModel)]="cardCollection" (input)="calculateFinancials()" class="w-24 text-right text-xs border border-slate-200 rounded px-1.5 py-0.5 focus:outline-none" />
+          </div>
+          <div class="flex items-center justify-between border-b border-slate-50 pb-1">
+            <span class="text-xs text-slate-600">Insurance Collection</span>
+            <input type="number" [(ngModel)]="insuranceCollection" (input)="calculateFinancials()" class="w-24 text-right text-xs border border-slate-200 rounded px-1.5 py-0.5 focus:outline-none" />
+          </div>
+          <div class="flex items-center justify-between border-b border-slate-50 pb-1">
+            <span class="text-xs text-slate-600">Corporate Payments</span>
+            <input type="number" [(ngModel)]="corporatePayments" (input)="calculateFinancials()" class="w-24 text-right text-xs border border-slate-200 rounded px-1.5 py-0.5 focus:outline-none" />
+          </div>
+          <div class="flex items-center justify-between border-b border-slate-50 pb-1">
+            <span class="text-xs text-slate-600">Online Payments</span>
+            <input type="number" [(ngModel)]="onlinePayments" (input)="calculateFinancials()" class="w-24 text-right text-xs border border-slate-200 rounded px-1.5 py-0.5 focus:outline-none" />
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100 font-semibold text-xs">
+            <span class="text-slate-800">Total Collection Amount</span>
+            <span class="text-red-500">${{ totalCollectionAmount | number:'1.2-2' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4c. Refund / Other -->
+      <div class="relative rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h3 class="text-xs font-bold text-[#1e3a5f] border-b border-slate-100 pb-2 mb-3">4c.Refund / Other</h3>
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between border-b border-slate-50 pb-1">
+            <span class="text-xs text-slate-600">Cash Collection</span>
+            <input type="number" [(ngModel)]="refundCashCollection" (input)="calculateFinancials()" class="w-24 text-right text-xs border border-slate-200 rounded px-1.5 py-0.5 focus:outline-none" />
+          </div>
+          <div class="flex items-center justify-between border-b border-slate-50 pb-1">
+            <span class="text-xs text-slate-600">Upi Collection</span>
+            <input type="number" [(ngModel)]="refundUpiCollection" (input)="calculateFinancials()" class="w-24 text-right text-xs border border-slate-200 rounded px-1.5 py-0.5 focus:outline-none" />
+          </div>
+          <div class="flex items-center justify-between border-b border-slate-50 pb-1">
+            <span class="text-xs text-slate-600">Card Collection</span>
+            <input type="number" [(ngModel)]="refundCardCollection" (input)="calculateFinancials()" class="w-24 text-right text-xs border border-slate-200 rounded px-1.5 py-0.5 focus:outline-none" />
+          </div>
+          <div class="pt-24"></div> <!-- Spacer to align totals -->
+          <div class="flex items-center justify-between border-t border-slate-100 pt-2 font-semibold text-xs mt-auto">
+            <span class="text-slate-800">Total Collection Amount</span>
+            <span class="text-[#3f7994] font-bold">${{ totalRefundAmount | number:'1.2-2' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cash Denomination Details -->
+      <div class="relative rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h3 class="text-xs font-bold text-[#1e3a5f] border-b border-slate-100 pb-2 mb-3">Cash Denomination Details</h3>
+        
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="text-slate-400 border-b border-slate-100">
+              <th class="pb-2 font-medium">Denomination</th>
+              <th class="pb-2 font-medium text-center">Quantity (No.of Coins)</th>
+              <th class="pb-2 font-medium text-right">Amount</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-50 font-medium">
+            <tr *ngFor="let row of denominations">
+              <td class="py-2 text-slate-500">${{ row.value }}</td>
+              <td class="py-2 text-center">
+                <input type="number" [(ngModel)]="row.quantity" (input)="calculateDenominations()" min="0" 
+                       class="w-16 text-center border border-slate-200 rounded py-0.5 focus:border-[#3f7994] focus:outline-none font-semibold text-slate-700" />
+              </td>
+              <td class="py-2 text-right text-slate-700">${{ row.amount | number:'1.0-0' }}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="flex items-center justify-between border-t border-slate-100 pt-3 mt-4 text-xs font-semibold">
+          <span class="text-slate-800">Total Cash Available</span>
+          <span class="text-red-500 font-bold">${{ totalCashAvailable | number:'1.0-0' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: Pending Tasks & Notes -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <!-- Pending Tasks -->
+      <div class="relative rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="absolute -top-3.5 left-5 rounded-md bg-[#3f7994] px-3 py-1 text-xs font-semibold text-white tracking-wide shadow-sm">
+          Pending Tasks
+        </div>
+        <div class="mt-2 space-y-4">
+          <div class="grid grid-cols-2 gap-x-6 gap-y-3.5">
+            <!-- Pending Registrations -->
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-600">Pending Registrations</span>
+              <div class="flex items-center gap-2">
+                <input type="number" [(ngModel)]="pendingRegistrations" class="w-10 text-center border border-slate-200 rounded text-xs py-0.5" />
+                <span class="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/15">
+                  {{ pendingRegistrations | number:'2.0-0' }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Pending Refunds -->
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-600">Pending Refunds</span>
+              <div class="flex items-center gap-2">
+                <input type="number" [(ngModel)]="pendingRefunds" class="w-10 text-center border border-slate-200 rounded text-xs py-0.5" />
+                <span class="inline-flex items-center rounded-full bg-orange-50 px-2 py-0.5 text-xs font-medium text-orange-700 ring-1 ring-inset ring-orange-600/15">
+                  {{ pendingRefunds | number:'2.0-0' }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Pending Appoints -->
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-600">Pending Appoints</span>
+              <div class="flex items-center gap-2">
+                <input type="number" [(ngModel)]="pendingAppoints" class="w-10 text-center border border-slate-200 rounded text-xs py-0.5" />
+                <span class="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/15">
+                  {{ pendingAppoints | number:'2.0-0' }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Pending Insurance Verifications -->
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-600">Pending Insurance Verifications</span>
+              <div class="flex items-center gap-2">
+                <input type="number" [(ngModel)]="pendingInsuranceVerifications" class="w-10 text-center border border-slate-200 rounded text-xs py-0.5" />
+                <span class="inline-flex items-center rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-600/10">
+                  {{ pendingInsuranceVerifications | number:'2.0-0' }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Pending Billing Issues -->
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-600">Pending Billing Issues</span>
+              <div class="flex items-center gap-2">
+                <input type="number" [(ngModel)]="pendingBillingIssues" class="w-10 text-center border border-slate-200 rounded text-xs py-0.5" />
+                <span class="inline-flex items-center rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-600/10">
+                  {{ pendingBillingIssues | number:'2.0-0' }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Pending Admissions -->
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-600">Pending Admissions</span>
+              <div class="flex items-center gap-2">
+                <input type="number" [(ngModel)]="pendingAdmissions" class="w-10 text-center border border-slate-200 rounded text-xs py-0.5" />
+                <span class="inline-flex items-center rounded-full bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-700 ring-1 ring-inset ring-rose-600/10">
+                  {{ pendingAdmissions | number:'2.0-0' }}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100">
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Remarks</label>
+            <textarea [(ngModel)]="pendingRemarks" rows="2" class="block w-full rounded-lg border border-slate-300 py-1.5 px-3 text-xs focus:border-[#3f7994] focus:outline-none resize-none shadow-sm"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Handover Notes / Remarks -->
+      <div class="relative rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="absolute -top-3.5 left-5 rounded-md bg-[#3f7994] px-3 py-1 text-xs font-semibold text-white tracking-wide shadow-sm">
+          Handover Notes / Remarks
+        </div>
+        <div class="mt-2 space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Important Instructions</label>
+            <input type="text" [(ngModel)]="importantInstructions" class="block w-full rounded-lg border border-slate-300 py-1.5 px-3 text-xs focus:border-[#3f7994] focus:outline-none shadow-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Shift Notes</label>
+            <input type="text" [(ngModel)]="shiftNotes" class="block w-full rounded-lg border border-slate-300 py-1.5 px-3 text-xs focus:border-[#3f7994] focus:outline-none shadow-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Special Cases</label>
+            <input type="text" [(ngModel)]="specialCases" class="block w-full rounded-lg border border-slate-300 py-1.5 px-3 text-xs focus:border-[#3f7994] focus:outline-none shadow-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">General Notes</label>
+            <input type="text" [(ngModel)]="generalNotes" class="block w-full rounded-lg border border-slate-300 py-1.5 px-3 text-xs focus:border-[#3f7994] focus:outline-none shadow-sm" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 5: Attachments & Approval -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <!-- Attachments -->
+      <div class="relative rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="absolute -top-3.5 left-5 rounded-md bg-[#3f7994] px-3 py-1 text-xs font-semibold text-white tracking-wide shadow-sm">
+          Attachments
+        </div>
+        <div class="mt-2 flex flex-col h-full justify-between">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-[11px] font-medium">
+              <thead>
+                <tr class="text-slate-400 border-b border-slate-100">
+                  <th class="pb-2">Document Type</th>
+                  <th class="pb-2">File Name</th>
+                  <th class="pb-2">Uploaded By</th>
+                  <th class="pb-2">Uploaded Time</th>
+                  <th class="pb-2 text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-50 text-slate-600">
+                <tr *ngFor="let item of attachments; let i = index">
+                  <td class="py-2.5 font-semibold text-slate-700">{{ item.documentType }}</td>
+                  <td class="py-2.5 text-[#3f7994] hover:underline cursor-pointer" (click)="viewAttachment(item.fileName)">
+                    <i class="far fa-file-pdf mr-1 text-red-500"></i>{{ item.fileName }}
+                  </td>
+                  <td class="py-2.5">{{ item.uploadedBy }}</td>
+                  <td class="py-2.5 text-slate-400">{{ item.uploadedTime }}</td>
+                  <td class="py-2.5 text-center flex items-center justify-center gap-2.5">
+                    <button type="button" (click)="viewAttachment(item.fileName)" class="text-slate-400 hover:text-[#3f7994]" title="View File">
+                      <i class="far fa-eye text-sm"></i>
+                    </button>
+                    <button type="button" (click)="deleteAttachment(i)" class="text-slate-400 hover:text-red-500" title="Delete File">
+                      <i class="far fa-trash-alt text-sm"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mt-6 flex items-center gap-4">
+            <button type="button" (click)="triggerFileUpload()" class="rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 shadow-sm flex items-center gap-1.5">
+              <i class="fas fa-cloud-upload-alt text-[#3f7994]"></i> Upload Documents
+            </button>
+            <span class="text-[10px] text-slate-400 font-medium">(Pdf, Png, Jpg - Max 10MB)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Approval -->
+      <div class="relative rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="absolute -top-3.5 left-5 rounded-md bg-[#3f7994] px-3 py-1 text-xs font-semibold text-white tracking-wide shadow-sm">
+          Approval
+        </div>
+        <div class="mt-2 space-y-4">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Handover Manager Name</label>
+              <div class="relative">
+                <select [(ngModel)]="handoverManagerName" name="handoverManagerName" class="block w-full rounded-lg border border-slate-300 bg-white py-1.5 pl-3 pr-8 text-xs focus:outline-none appearance-none">
+                  <option *ngFor="let m of managers" [value]="m">{{ m }}</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-400">
+                  <i class="fas fa-chevron-down text-xs"></i>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Supervisor Name</label>
+              <div class="relative">
+                <select [(ngModel)]="supervisorName" name="supervisorName" class="block w-full rounded-lg border border-slate-300 bg-white py-1.5 pl-3 pr-8 text-xs focus:outline-none appearance-none">
+                  <option *ngFor="let s of supervisors" [value]="s">{{ s }}</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-400">
+                  <i class="fas fa-chevron-down text-xs"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Approval Comments</label>
+            <textarea [(ngModel)]="approvalComments" rows="2" class="block w-full rounded-lg border border-slate-300 py-1.5 px-3 text-xs focus:border-[#3f7994] focus:outline-none resize-none shadow-sm"></textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 pt-1">
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Manager Signature</label>
+              <div class="border border-dashed border-slate-300 bg-slate-50 rounded-lg p-2 flex items-center justify-center h-12">
+                <input type="text" [(ngModel)]="managerSignature" class="w-full text-center font-serif text-lg text-slate-500 italic bg-transparent border-none outline-none focus:ring-0" placeholder="Sign name" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Supervisor Signature</label>
+              <div class="border border-dashed border-slate-300 bg-slate-50 rounded-lg p-2 flex items-center justify-center h-12">
+                <input type="text" [(ngModel)]="supervisorSignature" class="w-full text-center font-serif text-lg text-slate-500 italic bg-transparent border-none outline-none focus:ring-0" placeholder="Sign name" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 6: Acknowledgement -->
+    <div class="relative rounded-xl border border-slate-200 bg-white p-5 shadow-sm mt-4">
+      <div class="absolute -top-3.5 left-6 rounded-md bg-[#3f7994] px-4 py-1 text-xs font-semibold text-white tracking-wide shadow-sm">
+        Acknowledgement
+      </div>
+      
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-3 mt-3">
+        <!-- Outgoing Receptionist -->
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+          <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2 pb-1 border-b border-slate-200/60">Outgoing Receptionist</div>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-[10px] font-medium text-slate-400 mb-0.5">Name</label>
+              <input type="text" [value]="outgoingName" readonly class="w-full bg-white border border-slate-200 rounded px-2 py-1 text-xs text-slate-600 font-medium" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-medium text-slate-400 mb-0.5">Signature</label>
+              <div class="w-full bg-white border border-slate-200 rounded px-2 py-1 text-xs font-serif italic text-slate-500">{{ outgoingName }}</div>
+            </div>
+            <div>
+              <label class="block text-[10px] font-medium text-slate-400 mb-0.5">Date & Time</label>
+              <input type="datetime-local" [(ngModel)]="outgoingAckDateTime" class="w-full bg-white border border-slate-200 rounded px-2 py-1 text-xs text-slate-500 focus:outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Incoming Receptionist -->
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+          <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2 pb-1 border-b border-slate-200/60">Incoming Receptionist</div>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-[10px] font-medium text-slate-400 mb-0.5">Name</label>
+              <input type="text" [value]="incomingName" readonly class="w-full bg-white border border-slate-200 rounded px-2 py-1 text-xs text-slate-600 font-medium" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-medium text-slate-400 mb-0.5">Signature</label>
+              <div class="w-full bg-white border border-slate-200 rounded px-2 py-1 text-xs font-serif italic text-slate-500">{{ incomingName }}</div>
+            </div>
+            <div>
+              <label class="block text-[10px] font-medium text-slate-400 mb-0.5">Date & Time</label>
+              <input type="datetime-local" [(ngModel)]="incomingAckDateTime" class="w-full bg-white border border-slate-200 rounded px-2 py-1 text-xs text-slate-500 focus:outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Handover Manager -->
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
+          <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2 pb-1 border-b border-slate-200/60">Handover Manager</div>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-[10px] font-medium text-slate-400 mb-0.5">Name</label>
+              <input type="text" [value]="handoverManagerName" readonly class="w-full bg-white border border-slate-200 rounded px-2 py-1 text-xs text-slate-600 font-medium" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-medium text-slate-400 mb-0.5">Signature</label>
+              <div class="w-full bg-white border border-slate-200 rounded px-2 py-1 text-xs font-serif italic text-slate-500">{{ managerSignature }}</div>
+            </div>
+            <div>
+              <label class="block text-[10px] font-medium text-slate-400 mb-0.5">Date & Time</label>
+              <input type="datetime-local" [(ngModel)]="managerAckDateTime" class="w-full bg-white border border-slate-200 rounded px-2 py-1 text-xs text-slate-500 focus:outline-none" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- Bottom Action Buttons -->
+  <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-slate-200 pt-6">
+    <button type="button" (click)="onBack()" class="w-full sm:w-auto rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 shadow-sm flex items-center justify-center gap-2">
+      <i class="fas fa-arrow-left"></i> Back
+    </button>
+    
+    <div class="flex flex-col sm:flex-row gap-3 sm:items-center w-full sm:w-auto">
+      <button type="button" [disabled]="isSubmitted" (click)="onSaveDraft()" class="w-full sm:w-auto rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 shadow-sm disabled:opacity-50">
+        Save Draft
+      </button>
+      <button type="button" [disabled]="isSubmitted" (click)="onSubmitHandover()" class="w-full sm:w-auto rounded-lg bg-[#1e88e5] px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-600 shadow-sm disabled:opacity-50">
+        Submit Handover
+      </button>
+      <button type="button" [disabled]="isSubmitted" (click)="onCompleteHandover()" class="w-full sm:w-auto rounded-lg bg-[#388e3c] px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-700 shadow-sm disabled:opacity-50">
+        Complete Handover
+      </button>
+    </div>
+  </div>
+</div>
